@@ -13,11 +13,16 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
-#musikBelakang{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0;border:0}
-.infoMusik{background:#000;border:2px solid #FFD700;border-radius:12px;padding:9px 10px;margin:10px 0;text-align:center;cursor:pointer}
+/* LAYAR SENTUH PERTAMA - INI KUNCI SUARANYA */
+#layarBuka{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#layarBuka .discBesar{font-size:80px;animation:puter 3s linear infinite}
+@keyframes puter{to{transform:rotate(360deg)}}
+#layarBuka b{color:#FFD700;font-size:18px;margin:14px 0 6px}
+#layarBuka p{color:#fff;font-size:13px;line-height:1.6}
+#layarBuka button{background:#FFD700;color:#7a0000;border:none;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:900;margin-top:16px;box-shadow:0 0 20px #FFD700}
+.infoMusik{background:#000;border:2px solid #FFD700;border-radius:12px;padding:9px 10px;margin:10px 0;text-align:center}
 .infoMusik b{color:#FFD700;font-size:12px;display:block}
 .infoMusik small{color:#fff;font-size:11px}
-.infoMusik .equalizer{color:#FFD700;letter-spacing:3px;font-size:14px}
 .marquee{background:#FFD700;color:#7a0000;font-weight:900;font-size:12.5px;padding:9px 0;overflow:hidden;white-space:nowrap;margin:10px -12px;border-top:2px solid white;border-bottom:2px solid white}
 .marquee span{display:inline-block;animation:jalan 18s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -49,7 +54,17 @@ body{background:#D80000;font-family:Arial,sans-serif}
 </head>
 <body>
 
-<div id="musikBelakang"></div>
+<!-- LAYAR PEMBUKA - KLIK SEKALI LANGSUNG BUNYI -->
+<div id="layarBuka">
+<div class="discBesar">💿</div>
+<b>SELAMAT DATANG DI MAYORAKU</b>
+<p>Portal Karyawan Mayora Cibitung<br>Sentuh tombol di bawah untuk masuk<br>dan nyalakan musik mellow otomatis</p>
+<button onclick="masukWeb()">▶️ MASUK & NYALAKAN MUSIK</button>
+<p style="font-size:11px;color:#FFD700;margin-top:10px">* Musik akan jalan terus di belakang</p>
+</div>
+
+<!-- AUDIO ASLI - BUKAN YOUTUBE, JADI PASTI BUNYI -->
+<audio id="pemutar" preload="auto"></audio>
 
 <div class="wrap">
 <div class="header">
@@ -58,10 +73,9 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <p>★ PORTAL KARYAWAN MAYORA CIBITUNG ★</p>
 </div>
 
-<div class="infoMusik" id="boxInfoMusik" onclick="aktifkanSuara()">
+<div class="infoMusik">
 <b>🎵 LAGU MELLOW OTOMATIS DIPUTAR 🎵</b>
-<div class="equalizer">▂▄▆▇█▇▆▄▂</div>
-<small id="judulLagu">Celine Dion - My Heart Will Go On • 👆 SENTUH SINI SEKALI UNTUK BUNYIKAN SUARA</small>
+<small id="judulLagu">Menunggu...</small>
 </div>
 
 <div class="marquee"><span id="teksJalan">Memuat semangat...</span></div>
@@ -86,59 +100,38 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <div class="footer">Created by : <span>Bang Afri</span> @2026 • MAYORAKU VIP</div>
 </div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-var daftarMellow = [
-{id:"3gK_2XdjOdY", judul:"Celine Dion - My Heart Will Go On"},
-{id:"3JWTaaS7LdU", judul:"Whitney Houston - I Will Always Love You"},
-{id:"Y0pdQU87lTI", judul:"Bryan Adams - Everything I Do"},
-{id:"mTa8U0Wa0q8", judul:"Elton John - Your Song"},
-{id:"JxPj3GAYJNI", judul:"Eric Clapton - Tears In Heaven"},
-{id:"n4RjJKxsamI", judul:"Scorpions - Wind Of Change"},
-{id:"Qt2mbGP6vFI", judul:"Phil Collins - Another Day In Paradise"},
-{id:"S_E2EHVzA6M", judul:"Richard Marx - Right Here Waiting"},
-{id:"ulOb9zJkSwo", judul:"Westlife - My Love"},
-{id:"1p9qZqyE8C8", judul:"Air Supply - All Out Of Love"},
-{id:"hLQl3WQQoQ0", judul:"Adele - Someone Like You"},
-{id:"eLxN8qXrQyA", judul:"Ed Sheeran - Perfect"}
+var audio = document.getElementById('pemutar');
+var judulEl = document.getElementById('judulLagu');
+
+// DAFTAR LAGU - YANG ATAS LAGU TES, YANG BAWAH NANTI ABANG UPLOAD SENDIRI
+var daftarLagu = [
+{judul:"Lagu Tes 1 - Mellow (Pasti Bunyi)", file:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+{judul:"Lagu Tes 2 - Mellow", file:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+{judul:"Lagu Tes 3 - Mellow", file:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"}
+// NANTI KALAU ABANG UDAH UPLOAD, GANTI JADI SEPERTI INI:
+// {judul:"Celine Dion - My Heart Will Go On", file:"lagu1.mp3"},
+// {judul:"Whitney Houston - I Will Always Love You", file:"lagu2.mp3"},
 ];
 var indexLagu = 0;
-var player = null;
-var sudahBunyi = false;
 
-function onYouTubeIframeAPIReady(){
-  player = new YT.Player('musikBelakang', {
-    height:'1', width:'1',
-    videoId: daftarMellow[0].id,
-    playerVars:{autoplay:1, mute:1, loop:1, playlist:daftarMellow[0].id, controls:0},
-    events:{
-      onReady:function(e){ e.target.mute(); e.target.playVideo(); },
-      onStateChange:function(e){
-        if(e.data == YT.PlayerState.ENDED){
-          indexLagu = (indexLagu + 1) % daftarMellow.length;
-          player.loadVideoById(daftarMellow[indexLagu].id);
-          if(!sudahBunyi) player.mute();
-          updateJudul();
-        }
-      }
-    }
+function mainkan(index){
+  audio.src = daftarLagu[index].file;
+  audio.volume = 1.0;
+  audio.play().then(function(){
+    judulEl.innerText = "🎵 Sedang diputar: " + daftarLagu[index].judul;
+  }).catch(function(){
+    judulEl.innerText = "Klik MASUK lagi untuk nyalakan musik";
   });
 }
-function updateJudul(){
-  document.getElementById('judulLagu').innerText = daftarMellow[indexLagu].judul + (sudahBunyi ? ' • Sedang diputar...' : ' • 👆 SENTUH SINI SEKALI UNTUK BUNYIKAN SUARA');
+audio.addEventListener('ended', function(){
+  indexLagu = (indexLagu + 1) % daftarLagu.length;
+  mainkan(indexLagu);
+});
+function masukWeb(){
+  document.getElementById('layarBuka').style.display = 'none';
+  mainkan(indexLagu);
 }
-function aktifkanSuara(){
-  if(!player) return;
-  if(!sudahBunyi){
-    sudahBunyi = true;
-    player.unMute();
-    player.setVolume(100);
-    player.playVideo();
-    updateJudul();
-  }
-}
-document.addEventListener('click', aktifkanSuara);
-document.addEventListener('touchstart', aktifkanSuara);
 
 var semangat = [
 "🔥 MINGGU : Istirahat boleh, semangat jangan kendor. Besok Senin kita gas lagi! 💪",
