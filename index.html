@@ -1,59 +1,46 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAYORAKU COLORFUL</title>
+<title>MAYORAKU</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(180deg,#FFE8E8,#FFF9E6,#E6F7FF,#F0E6FF);background-size:400% 400%;animation:bg 12s ease infinite;font-family:'Segoe UI',Arial,sans-serif}
-@keyframes bg{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
-.top{background:linear-gradient(135deg,#FF0000,#FF6A00,#FFD700,#FF0000);background-size:300% 300%;animation:bg 6s ease infinite;padding:22px 16px 30px;text-align:center;color:#fff;border-radius:0 0 30px 30px;box-shadow:0 10px 30px rgba(255,0,0,.35);position:relative;overflow:hidden}
-.top img{width:95px;height:95px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 4px #FFD700,0 10px 20px rgba(0,0,0,.3);animation:float 3s ease-in-out infinite,puter 8s linear infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-@keyframes puter{0%{box-shadow:0 0 0 4px #FFD700,0 10px 20px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 4px #fff,0 0 30px #FFD700}100%{box-shadow:0 0 0 4px #FFD700,0 10px 20px rgba(0,0,0,.3)}}
-.top h1{font-size:32px;letter-spacing:5px;margin-top:10px;font-weight:900;text-shadow:2px 2px 0 #B80000,0 0 20px rgba(255,255,255,.6);animation:judul 2s ease-in-out infinite}
-@keyframes judul{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.top p{font-size:10px;font-weight:900;letter-spacing:2px;margin-top:4px;background:rgba(0,0,0,.25);display:inline-block;padding:6px 12px;border-radius:20px}
-.w{max-width:430px;margin:-14px auto 0;padding:0 14px 20px;position:relative;z-index:2}
-.marquee{background:#000;color:#FFD700;font-weight:900;font-size:12px;padding:11px;border-radius:16px;overflow:hidden;white-space:nowrap;border:2px solid #FFD700;box-shadow:0 5px 15px rgba(0,0,0,.2);margin-bottom:12px}
-.marquee span{display:inline-block;animation:jalan 15s linear infinite;padding-left:100%}
-@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.ayat{background:linear-gradient(135deg,#FFF,#FFE27A);border:2px solid #FFD700;border-radius:20px;padding:14px;text-align:center;margin-bottom:12px;box-shadow:0 8px 20px rgba(255,200,0,.25);animation:muncul .5s ease both}
-@keyframes muncul{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-.ayat small{color:#D80000;letter-spacing:3px;font-size:10px;font-weight:900}
-.ayat .ar{font-size:23px;margin:7px 0}
-.ayat .arti{color:#555;font-size:12px;font-style:italic}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{text-decoration:none;color:#fff;border-radius:20px;padding:18px 8px 14px;text-align:center;display:block;position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.2);transition:.15s;animation:muncul .5s ease both}
-.btn:active{transform:translateY(4px) scale(.96)!important;box-shadow:0 2px 0 rgba(0,0,0,.25)!important;filter:brightness(.85) saturate(1.5)}
-.btn.clicked{filter:brightness(1.2) saturate(1.5);transform:scale(.95)}
-.btn:before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.5s infinite}
-@keyframes shine{0%{left:-100%}60%,100%{left:160%}}
-.btn .ic{font-size:36px;display:block;margin-bottom:6px;animation:goyang 2s ease-in-out infinite}
-@keyframes goyang{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.15)}}
-.btn b{font-size:13.5px;line-height:1.3;display:block;text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.btn small{font-size:11px;opacity:.9;display:block;margin-top:4px;font-weight:700}
-.num{position:absolute;top:7px;left:7px;background:#fff;color:#D80000;width:24px;height:24px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:900;z-index:2;box-shadow:0 2px 5px rgba(0,0,0,.3)}
-.c1{background:linear-gradient(135deg,#FF3D00,#FF6A00);animation-delay:.1s}
-.c2{background:linear-gradient(135deg,#1976D2,#00BCD4);animation-delay:.15s}
-.c3{background:linear-gradient(135deg,#FFD700,#FFA000);color:#5A2A00!important;grid-column:span 2;animation:denyut 1.5s infinite,muncul .5s ease both}
-@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-.c3 b{font-size:16px;text-shadow:none}.c3 small{color:#7A4A00!important}
-.c4{background:linear-gradient(135deg,#7B1FA2,#E91E63);animation-delay:.25s}
-.c5{background:linear-gradient(135deg,#009688,#4CAF50);animation-delay:.3s}
-.c6{background:linear-gradient(135deg,#FF4081,#9C27B0);animation-delay:.35s}
-.c7{background:linear-gradient(135deg,#25D366,#128C7E);grid-column:span 2;animation-delay:.4s}
-.c7 b{font-size:15px}
-.banner{background:linear-gradient(90deg,#000,#333,#000);background-size:200% auto;animation:kilau 3s linear infinite;color:#FFD700;border-radius:18px;padding:14px;text-align:center;margin-top:12px;border:2px solid #FFD700}
-@keyframes kilau{to{background-position:200% center}}
-.banner b{font-size:13px}.banner small{color:#fff;display:block;margin-top:3px;font-size:11px}
-.footer{text-align:center;color:#777;font-size:11px;margin-top:12px;font-weight:700}
+body{background:#FFF6E5;font-family:Arial}
+.top{background:linear-gradient(135deg,#FF0000,#FF6A00,#FFD700);padding:20px 14px 26px;text-align:center;color:#fff;border-radius:0 0 28px 28px}
+.top img{width:90px;height:90px;border-radius:50%;border:4px solid #fff;animation:fl 3s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.top h1{font-size:30px;letter-spacing:5px;margin-top:8px;text-shadow:2px 2px 0 #B80000}
+.w{max-width:430px;margin:auto;padding:12px 14px 90px}
+.mq{background:#000;color:#FFD700;font-weight:900;font-size:12px;padding:10px;border-radius:14px;overflow:hidden;white-space:nowrap;margin-bottom:12px}
+.mq span{display:inline-block;animation:j 15s linear infinite;padding-left:100%}
+@keyframes j{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.ayat{background:#fff;border:2px solid #FFD700;border-radius:18px;padding:13px;text-align:center;margin-bottom:12px}
+.ayat small{color:#D80000;font-weight:900;letter-spacing:3px;font-size:10px}.ayat .ar{font-size:22px;margin:6px 0}.ayat .arti{font-size:12px;color:#555;font-style:italic}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.btn{color:#fff;text-decoration:none;border-radius:18px;padding:16px 8px;text-align:center;display:block;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.25);overflow:hidden}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(.85)}
+.btn:before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:sh 2.5s infinite}
+@keyframes sh{0%{left:-100%}60%,100%{left:160%}}
+.btn .ic{font-size:34px;display:block}.btn b{font-size:13px;display:block;margin-top:5px}.btn small{font-size:11px;opacity:.9}
+.c1{background:linear-gradient(135deg,#FF3D00,#FF6A00)}.c2{background:linear-gradient(135deg,#1976D2,#00BCD4)}.c3{background:linear-gradient(135deg,#FFD700,#FFA000);color:#5A2A00;grid-column:span 2}.c3 small{color:#7A4A00}.c4{background:linear-gradient(135deg,#7B1FA2,#E91E63)}.c5{background:linear-gradient(135deg,#009688,#4CAF50)}.c6{background:linear-gradient(135deg,#FF4081,#9C27B0)}.c7{background:linear-gradient(135deg,#FF5722,#795548)}
+.waFix{position:fixed;bottom:12px;left:12px;right:12px;z-index:99;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;text-decoration:none;text-align:center;padding:15px;border-radius:20px;font-weight:900;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.35);border:2px solid #fff;animation:dn 1.5s infinite}
+@keyframes dn{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 </style></head><body>
-<div class="top"><img src="logo.png"><h1>MAYORAKU</h1><p>✦ PORTAL KARYAWAN MAYORA CIBITUNG ✦</p></div>
+<div class="top"><img src="logo.png"><h1>MAYORAKU</h1><p style="font-size:10px;font-weight:900">PORTAL KARYAWAN MAYORA CIBITUNG</p></div>
 <div class="w">
-<div class="marquee"><span>🔥 SABTU SEMANGAT! 💪 MAYORA JUARA! • SLIP GAJI SUDAH TURUN, CEK EMAIL KALIAN! • SEMANGAT MAYORA CIBITUNG! •</span></div>
-<div class="ayat"><small>★ AYAT HARI INI ★</small><div class="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="arti">"Sesungguhnya bersama kesulitan ada kemudahan."</div><div style="color:#D80000;font-size:11px;font-weight:900;margin-top:5px">— QS. Al-Insyirah : 6 —</div></div>
+<div class="mq"><span>🔥 SLIP GAJI SUDAH TURUN, CEK EMAIL KALIAN! • SABTU SEMANGAT! MAYORA JUARA! 💪 •</span></div>
+<div class="ayat"><small>★ AYAT HARI INI ★</small><div class="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="arti">"Sesungguhnya bersama kesulitan ada kemudahan."</div><div style="color:#D80000;font-size:11px;font-weight:900">— QS. Al-Insyirah : 6 —</div></div>
 <div class="grid">
-<a class="btn c1" onclick="klik(this)" href="https://www.tinyurl.com/HotlineMayoraCBT"><div class="num">1</div><span class="ic">📞</span><b>Hotline Izin</b><small>Izin / Sakit • Klik Disini</small></a>
-<a class="btn c2" onclick="klik(this)" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><div class="num">2</div><span class="ic">🏦</span><b>Hibank</b><small>Cek Gaji Masuk</small></a>
-<a class="btn c3" onclick="klik(this)" href="https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"><div class="num">3</div><span class="ic">💰</span><b>DOWNLOAD SLIP GAJI</b><small>⚡ Buka Email • Paling Penting! ⚡</small></a>
-<a class="btn c4" onclick="klik(this)" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"><div class="num">4</div><span class="ic">🧾</span><b>SPT Tahunan</b><small>Pajak • Lapor SPT</small></a>
-<a class="btn c5" onclick="klik(this)" href="https://play.google.com/store/apps/details?id=com.bpjstku"><div class="num">5</div><span class="ic">🛡️</span><b>JAMSOSTEK</b><small
+<a class="btn c1" onclick="klik()" href="https://www.tinyurl.com/HotlineMayoraCBT"><span class="ic">📞</span><b>Hotline Izin</b><small>Izin / Sakit</small></a>
+<a class="btn c2" onclick="klik()" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><span class="ic">🏦</span><b>Hibank</b><small>Cek Gaji</small></a>
+<a class="btn c3" onclick="klik()" href="https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"><span class="ic">💰</span><b>DOWNLOAD SLIP GAJI</b><small>Buka Email • Paling Penting!</small></a>
+<a class="btn c4" onclick="klik()" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"><span class="ic">🧾</span><b>SPT Tahunan</b><small>Pajak</small></a>
+<a class="btn c5" onclick="klik()" href="https://play.google.com/store/apps/details?id=com.bpjstku"><span class="ic">🛡️</span><b>JAMSOSTEK</b><small>BPJS TK - ADA DISINI!</small></a>
+<a class="btn c6" onclick="klik()" href="https://play.google.com/store/apps/details?id=app.bpjs.mobile"><span class="ic">🏥</span><b>BPJS Kesehatan</b><small>Berobat - ADA DISINI!</small></a>
+<a class="btn c7" onclick="klik()" href="https://play.google.com/store/apps/details?id=com.bpjstku"><span class="ic">📱</span><b>Cek JHT / Saldo</b><small>BPJS TK</small></a>
+</div>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:12px">Created by Bang Afri @2026</p>
+</div>
+<a class="waFix" onclick="klik()" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri">💬 HUBUNGI KAMI - WA BANG AFRI • KLIK DISINI</a>
+<script>
+function klik(){try{var c=new (window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator();var g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);o.frequency.setValueAtTime(1320,c.currentTime+0.08);g.gain.setValueAtTime(0.25,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.25);o.start();o.stop(c.currentTime+0.25);if(navigator.vibrate)navigator.vibrate(30)}catch(e){}}
+</script>
+</body></html>
