@@ -13,11 +13,12 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
-#layarBuka{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+/* LAYAR BUKA - SEKARANG SELURUH LAYAR BISA DIKLIK */
+#layarBuka{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;touch-action:manipulation}
 #layarBuka .discBesar{font-size:80px}
 #layarBuka b{color:#FFD700;font-size:18px;margin:14px 0 6px}
 #layarBuka p{color:#fff;font-size:13px;line-height:1.6}
-#layarBuka button{background:#FFD700;color:#7a0000;border:none;padding:14px 28px;border-radius:30px;font-size:16px;font-weight:900;margin-top:16px}
+#tombolMasuk{background:#FFD700;color:#7a0000;border:none;padding:16px 30px;border-radius:30px;font-size:17px;font-weight:900;margin-top:18px;cursor:pointer;touch-action:manipulation;position:relative;z-index:10000}
 .infoMusik{background:#000;border:2px solid #FFD700;border-radius:12px;padding:9px 10px;margin:10px 0;text-align:center}
 .infoMusik b{color:#FFD700;font-size:12px;display:block}
 .infoMusik small{color:#fff;font-size:11px}
@@ -54,8 +55,9 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <div id="layarBuka">
 <div class="discBesar">💿</div>
 <b>SELAMAT DATANG DI MAYORAKU</b>
-<p>Portal Karyawan Mayora Cibitung<br>Sentuh tombol di bawah untuk masuk</p>
-<button onclick="masukWeb()">▶️ MASUK & NYALAKAN MUSIK</button>
+<p>Portal Karyawan Mayora Cibitung<br>Klik di mana saja untuk masuk</p>
+<button id="tombolMasuk" type="button">▶️ MASUK & NYALAKAN MUSIK</button>
+<p style="font-size:11px;color:#FFD700;margin-top:10px">Klik layar / tombol, langsung masuk</p>
 </div>
 <audio id="pemutar" preload="auto"></audio>
 <div class="wrap">
@@ -87,6 +89,8 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <script>
 var audio = document.getElementById('pemutar');
 var judulEl = document.getElementById('judulLagu');
+var layar = document.getElementById('layarBuka');
+var sudahMasuk = false;
 var daftarLagu = [
 {judul:"Celine Dion - My Heart Will Go On", file:"lagu1.mp3"},
 {judul:"Whitney Houston - I Will Always Love You", file:"lagu2.mp3"},
@@ -96,9 +100,22 @@ var indexLagu = 0;
 function mainkan(index){
   audio.src = daftarLagu[index].file;
   audio.volume = 1.0;
-  audio.play().then(function(){ judulEl.innerText = "🎵 Sedang diputar: " + daftarLagu[index].judul; }).catch(function(){ judulEl.innerText = "File lagu belum ketemu, cek nama file di GitHub"; });
+  var janji = audio.play();
+  if(janji){ janji.then(function(){ judulEl.innerText = "🎵 Sedang diputar: " + daftarLagu[index].judul; }).catch(function(){ judulEl.innerText = "File lagu1.mp3 belum ketemu di GitHub"; }); }
 }
 audio.addEventListener('ended', function(){ indexLagu = (indexLagu + 1) % daftarLagu.length; mainkan(indexLagu); });
-function masukWeb(){ document.getElementById('layarBuka').style.display = 'none'; mainkan(indexLagu); }
+function masukWeb(){
+  if(sudahMasuk) return;
+  sudahMasuk = true;
+  layar.style.display = 'none';
+  mainkan(indexLagu);
+}
+// 3 cara klik biar pasti kena: klik layar, klik tombol, sentuh layar
+layar.addEventListener('click', masukWeb);
+layar.addEventListener('touchstart', masukWeb);
+document.getElementById('tombolMasuk').addEventListener('click', masukWeb);
+document.getElementById('tombolMasuk').addEventListener('touchstart', masukWeb);
 var semangat = ["🔥 MINGGU : Istirahat boleh, semangat jangan kendor. Besok Senin kita gas lagi! 💪","🔥 SENIN : Awali minggu dengan Bismillah. Kerja ikhlas, rezeki berkah. Semangat Mayora! 💪","🔥 SELASA : Capek itu wajar, menyerah itu jangan. Tetap semangat, gaji sudah di depan mata! 💪","🔥 RABU : Setengah minggu sudah lewat. Tinggal sedikit lagi, jangan kasih kendor! 💪","🔥 KAMIS : Kerja keras hari ini, adalah tabungan untuk masa depan keluarga. Semangat! 💪","🔥 JUMAT : Jumat Berkah! Kerja niat ibadah, pulang bawa berkah untuk keluarga. 💪","🔥 SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪"];
-var ayatHarian = [{arab:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", arti:"Sesungguhnya bersama kesulitan ada kemudahan.", sumber:"QS. Al-Insyirah : 6"},{arab:"وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا", arti:"Barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya.", sumber:"QS. At-Talaq : 2"},{arab:"إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ", arti:"Sesungguhnya Allah mencintai hamba yang jika bekerja, ia menyempurnakan pekerjaannya.", sumber:"HR. Thabrani"},{arab:"فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ", arti:"Apabila salat telah ditunaikan, bertebaranlah kamu di bumi dan carilah karunia Allah.", sumber:"QS. Al-Jumu'ah : 10"},{arab:"مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ", arti:"Tidaklah seseorang memakan
+var ayatHarian = [{arab:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", arti:"Sesungguhnya bersama kesulitan ada kemudahan.", sumber:"QS. Al-Insyirah : 6"},{arab:"وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا", arti:"Barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya.", sumber:"QS. At-Talaq : 2"},{arab:"إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ", arti:"Sesungguhnya Allah mencintai hamba yang jika bekerja, ia menyempurnakan pekerjaannya.", sumber:"HR. Thabrani"},{arab:"فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ", arti:"Apabila salat telah ditunaikan, bertebaranlah kamu di bumi dan carilah karunia Allah.", sumber:"QS. Al-Jumu'ah : 10"},{arab:"مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ", arti:"Tidaklah seseorang memakan makanan yang lebih baik daripada makanan dari hasil kerja tangannya sendiri.", sumber:"HR. Bukhari"},{arab:"وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ", arti:"Dan katakanlah: Bekerjalah kamu, maka Allah akan melihat pekerjaanmu.", sumber:"QS. At-Taubah : 105"},{arab:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ", arti:"Sesungguhnya Allah tidak akan mengubah keadaan suatu kaum sampai mereka mengubah keadaan diri mereka sendiri.", sumber:"QS. Ar-Ra'd : 11"}];
+var hariIni = new Date().getDay();
+document.getElementById('teksJalan
