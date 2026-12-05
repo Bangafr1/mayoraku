@@ -29,11 +29,11 @@
 <div class="main">
 <div class="note">Klik No.3 lalu <b>Login pakai Email kamu sendiri</b> untuk buka Kotak Masuk & lihat Slip Gaji.</div>
 <a class="btn" href="https://www.tinyurl.com/HotlineMayoraCBT">1. Hotline Tidak Masuk Kerja</a>
-<a class="btn" href="javascript:void(0)" onclick="openApp('com.hibank.mobile','https://play.google.com/store/apps/details?id=com.hibank.mobile')">2. Hibank</a>
-<a class="btn" href="javascript:void(0)" onclick="openGmailSlip()">3. Download Slip Gaji - Buka Email</a>
+<a class="btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=com.hibank.mobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.hibank.mobile;end">2. Hibank</a>
+<a class="btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=com.google.android.gm;S.browser_fallback_url=https%3A%2F%2Fmail.google.com%2Fmail%2Fu%2F0%2F%23search%2Fslip%2520gaji%2520mayora;end">3. Download Slip Gaji - Buka Email</a>
 <a class="btn" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login">4. Pelaporan SPT Tahunan</a>
-<a class="btn" href="javascript:void(0)" onclick="openApp('com.bpjstku','https://play.google.com/store/apps/details?id=com.bpjstku')">5. Cek Saldo JAMSOSTEK</a>
-<a class="btn" href="javascript:void(0)" onclick="openApp('app.bpjs.mobile','https://play.google.com/store/apps/details?id=app.bpjs.mobile')">6. BPJS Kesehatan</a>
+<a class="btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=com.bpjstku;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.bpjstku;end">5. Cek Saldo JAMSOSTEK</a>
+<a class="btn" href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=app.bpjs.mobile;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dapp.bpjs.mobile;end">6. BPJS Kesehatan</a>
 </div>
 <div class="footer">Created by : Bang Afri @2026 - Versi <span id="verText"></span></div>
 <div id="updateBox">
@@ -47,26 +47,6 @@ document.getElementById('verText').innerText = VERSI_APLIKASI;
 const LINK_VERSI_ONLINE = "https://raw.githubusercontent.com/Bangafr1/mayoraku/main/version.txt";
 const LINK_DOWNLOAD_BARU = "https://www.mediafire.com/file/xxxx/mayoraku-v1.1.apk/file";
 function goUpdate(){ window.location.href = LINK_DOWNLOAD_BARU; }
-function openApp(pkg, fallback){
-  // Cara 1: Intent LAUNCHER - paling kuat buat buka aplikasi
-  var intentUrl = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
-  var iframe = document.createElement('iframe');
-  iframe.style.display = 'none';
-  iframe.src = intentUrl;
-  document.body.appendChild(iframe);
-  setTimeout(function(){ document.body.removeChild(iframe); }, 2000);
-  // Kalau 2 detik ga kebuka, baru lempar ke Play Store
-  setTimeout(function(){ window.location.href = fallback; }, 2000);
-}
-function openGmailSlip(){
-  var intentUrl = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=com.google.android.gm;S.browser_fallback_url=" + encodeURIComponent("https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora") + ";end";
-  var iframe = document.createElement('iframe');
-  iframe.style.display = 'none';
-  iframe.src = intentUrl;
-  document.body.appendChild(iframe);
-  setTimeout(function(){ document.body.removeChild(iframe); }, 2000);
-  setTimeout(function(){ window.location.href = "https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"; }, 2000);
-}
 fetch(LINK_VERSI_ONLINE + "?t=" + Date.now())
 .then(r=>r.text())
 .then(v=>{ if(v.trim()!=="" && v.trim()!==VERSI_APLIKASI){ document.getElementById('updateBox').style.display='flex'; } })
