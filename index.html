@@ -13,9 +13,8 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
-/* MUSIK BELAKANG - DISEMBUNYIIN */
 #musikBelakang{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0;border:0}
-.infoMusik{background:#000;border:2px solid #FFD700;border-radius:12px;padding:9px 10px;margin:10px 0;text-align:center}
+.infoMusik{background:#000;border:2px solid #FFD700;border-radius:12px;padding:9px 10px;margin:10px 0;text-align:center;cursor:pointer}
 .infoMusik b{color:#FFD700;font-size:12px;display:block}
 .infoMusik small{color:#fff;font-size:11px}
 .infoMusik .equalizer{color:#FFD700;letter-spacing:3px;font-size:14px}
@@ -50,8 +49,7 @@ body{background:#D80000;font-family:Arial,sans-serif}
 </head>
 <body>
 
-<!-- MUSIK OTOMATIS DI BELAKANG - TANPA TOMBOL -->
-<iframe id="musikBelakang" src="https://www.youtube.com/embed/3gK_2XdjOdY?autoplay=1&mute=1&loop=1&playlist=3gK_2XdjOdY" allow="autoplay; encrypted-media"></iframe>
+<div id="musikBelakang"></div>
 
 <div class="wrap">
 <div class="header">
@@ -60,10 +58,10 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <p>★ PORTAL KARYAWAN MAYORA CIBITUNG ★</p>
 </div>
 
-<div class="infoMusik">
+<div class="infoMusik" id="boxInfoMusik" onclick="aktifkanSuara()">
 <b>🎵 LAGU MELLOW OTOMATIS DIPUTAR 🎵</b>
 <div class="equalizer">▂▄▆▇█▇▆▄▂</div>
-<small id="judulLagu">Celine Dion - My Heart Will Go On • Sentuh layar sekali untuk mengaktifkan suara</small>
+<small id="judulLagu">Celine Dion - My Heart Will Go On • 👆 SENTUH SINI SEKALI UNTUK BUNYIKAN SUARA</small>
 </div>
 
 <div class="marquee"><span id="teksJalan">Memuat semangat...</span></div>
@@ -88,8 +86,8 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <div class="footer">Created by : <span>Bang Afri</span> @2026 • MAYORAKU VIP</div>
 </div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// PLAYLIST MELLOW - GANTI OTOMATIS TIAP 4 MENIT
 var daftarMellow = [
 {id:"3gK_2XdjOdY", judul:"Celine Dion - My Heart Will Go On"},
 {id:"3JWTaaS7LdU", judul:"Whitney Houston - I Will Always Love You"},
@@ -105,34 +103,43 @@ var daftarMellow = [
 {id:"eLxN8qXrQyA", judul:"Ed Sheeran - Perfect"}
 ];
 var indexLagu = 0;
+var player = null;
 var sudahBunyi = false;
-var player = document.getElementById('musikBelakang');
-var judulEl = document.getElementById('judulLagu');
 
-function putarLaguKe(index, denganSuara){
-  var lagu = daftarMellow[index];
-  var mute = denganSuara ? 0 : 1;
-  player.src = 'https://www.youtube.com/embed/' + lagu.id + '?autoplay=1&mute=' + mute + '&loop=1&playlist=' + lagu.id;
-  judulEl.innerText = lagu.judul + (denganSuara ? ' • Sedang diputar...' : ' • Sentuh layar sekali untuk mengaktifkan suara');
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('musikBelakang', {
+    height:'1', width:'1',
+    videoId: daftarMellow[0].id,
+    playerVars:{autoplay:1, mute:1, loop:1, playlist:daftarMellow[0].id, controls:0},
+    events:{
+      onReady:function(e){ e.target.mute(); e.target.playVideo(); },
+      onStateChange:function(e){
+        if(e.data == YT.PlayerState.ENDED){
+          indexLagu = (indexLagu + 1) % daftarMellow.length;
+          player.loadVideoById(daftarMellow[indexLagu].id);
+          if(!sudahBunyi) player.mute();
+          updateJudul();
+        }
+      }
+    }
+  });
 }
-
-// Buka suara begitu user sentuh layar pertama kali
+function updateJudul(){
+  document.getElementById('judulLagu').innerText = daftarMellow[indexLagu].judul + (sudahBunyi ? ' • Sedang diputar...' : ' • 👆 SENTUH SINI SEKALI UNTUK BUNYIKAN SUARA');
+}
 function aktifkanSuara(){
+  if(!player) return;
   if(!sudahBunyi){
     sudahBunyi = true;
-    putarLaguKe(indexLagu, true);
+    player.unMute();
+    player.setVolume(100);
+    player.playVideo();
+    updateJudul();
   }
 }
 document.addEventListener('click', aktifkanSuara);
 document.addEventListener('touchstart', aktifkanSuara);
 
-// Ganti lagu otomatis tiap 4 menit
-setInterval(function(){
-  indexLagu = (indexLagu + 1) % daftarMellow.length;
-  putarLaguKe(indexLagu, sudahBunyi);
-}, 240000);
-
-// AYAT & SEMANGAT HARIAN
 var semangat = [
 "🔥 MINGGU : Istirahat boleh, semangat jangan kendor. Besok Senin kita gas lagi! 💪",
 "🔥 SENIN : Awali minggu dengan Bismillah. Kerja ikhlas, rezeki berkah. Semangat Mayora! 💪",
