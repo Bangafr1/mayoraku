@@ -13,10 +13,19 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
+.musikBox{background:#000;border:2px solid #FFD700;border-radius:14px;padding:11px 10px;margin:10px 0}
+.musikBox .judul{color:#FFD700;font-size:12px;font-weight:900;letter-spacing:1px;text-align:center}
+.musikBox .sedang{color:#fff;font-size:12px;text-align:center;margin:6px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playerWrap{position:relative;width:100%;height:0;padding-bottom:56.25%;background:#111;border-radius:10px;overflow:hidden}
+.playerWrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.playlist{margin-top:9px;display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto}
+.laguBtn{background:#1a1a1a;color:white;border:1px solid #333;padding:9px 10px;border-radius:10px;text-align:left;font-size:12.5px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.laguBtn:active,.laguBtn.aktif{background:#FFD700;color:#7a0000;font-weight:900;border-color:white}
+.laguBtn span.no{background:#b70000;color:#FFD700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;font-weight:900}
+.laguBtn.aktif span.no{background:#7a0000;color:#FFD700}
 .marquee{background:#FFD700;color:#7a0000;font-weight:900;font-size:12.5px;padding:9px 0;overflow:hidden;white-space:nowrap;margin:10px -12px;border-top:2px solid white;border-bottom:2px solid white}
 .marquee span{display:inline-block;animation:jalan 18s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-/* KOTAK AYAT / HADIS HARIAN */
 .ayatBox{background:#000;border:2px solid #FFD700;border-radius:14px;text-align:center;padding:12px 12px;margin-bottom:12px}
 .ayatBox small{color:#FFD700;letter-spacing:3px;font-size:10px;font-weight:900}
 .ayatArab{font-size:22px;line-height:1.8;color:#fff;direction:rtl;margin:8px 0 6px}
@@ -51,10 +60,17 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <p>★ PORTAL KARYAWAN MAYORA CIBITUNG ★</p>
 </div>
 
+<div class="musikBox">
+<div class="judul">💛 LAGU MELLOW LEGENDARIS - SYAHDU & BIKIN ADEM 💛</div>
+<div class="sedang" id="sedangMain">▶️ Klik lagu di bawah untuk memutar</div>
+<div class="playerWrap"><iframe id="playerYT" src="https://www.youtube.com/embed/3gK_2XdjOdY" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="playlist" id="playlist"></div>
+</div>
+
 <div class="marquee"><span id="teksJalan">Memuat semangat...</span></div>
 
 <div class="ayatBox">
-<small>★ <span id="labelAyat">AYAT / HADIS HARI INI</span> ★</small>
+<small>★ AYAT / HADIS HARI INI ★</small>
 <div class="ayatArab" id="arabAyat"></div>
 <div class="ayatArti" id="artiAyat"></div>
 <div class="ayatSumber" id="sumberAyat"></div>
@@ -74,7 +90,35 @@ body{background:#D80000;font-family:Arial,sans-serif}
 </div>
 
 <script>
-// 0=Minggu, 1=Senin, 2=Selasa, 3=Rabu, 4=Kamis, 5=Jumat, 6=Sabtu
+var daftarLagu = [
+{id:"3gK_2XdjOdY", judul:"Celine Dion - My Heart Will Go On"},
+{id:"3JWTaaS7LdU", judul:"Whitney Houston - I Will Always Love You"},
+{id:"Y0pdQU87lTI", judul:"Bryan Adams - Everything I Do (I Do It For You)"},
+{id:"mTa8U0Wa0q8", judul:"Elton John - Your Song"},
+{id:"JxPj3GAYJNI", judul:"Eric Clapton - Tears In Heaven"},
+{id:"n4RjJKxsamI", judul:"Scorpions - Wind Of Change"},
+{id:"Qt2mbGP6vFI", judul:"Phil Collins - Another Day In Paradise"},
+{id:"S_E2EHVzA6M", judul:"Richard Marx - Right Here Waiting"},
+{id:"ulOb9zJkSwo", judul:"Westlife - My Love"},
+{id:"1p9qZqyE8C8", judul:"Air Supply - All Out Of Love"},
+{id:"hLQl3WQQoQ0", judul:"Adele - Someone Like You"},
+{id:"eLxN8qXrQyA", judul:"Ed Sheeran - Perfect"}
+];
+var listEl = document.getElementById('playlist');
+daftarLagu.forEach(function(lagu, i){
+  var b = document.createElement('button');
+  b.className = 'laguBtn' + (i==0 ? ' aktif' : '');
+  b.innerHTML = '<span class="no">'+(i+1)+'</span> 🎵 ' + lagu.judul;
+  b.onclick = function(){
+    document.getElementById('playerYT').src = 'https://www.youtube.com/embed/' + lagu.id + '?autoplay=1';
+    document.getElementById('sedangMain').innerText = '🎵 Sedang diputar: ' + lagu.judul;
+    var semua = document.querySelectorAll('.laguBtn');
+    semua.forEach(function(x){x.classList.remove('aktif')});
+    b.classList.add('aktif');
+  };
+  listEl.appendChild(b);
+});
+
 var semangat = [
 "🔥 MINGGU : Istirahat boleh, semangat jangan kendor. Besok Senin kita gas lagi! 💪",
 "🔥 SENIN : Awali minggu dengan Bismillah. Kerja ikhlas, rezeki berkah. Semangat Mayora! 💪",
@@ -84,22 +128,10 @@ var semangat = [
 "🔥 JUMAT : Jumat Berkah! Kerja niat ibadah, pulang bawa berkah untuk keluarga. 💪",
 "🔥 SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪"
 ];
-
 var ayatHarian = [
 {arab:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", arti:"Sesungguhnya bersama kesulitan ada kemudahan.", sumber:"QS. Al-Insyirah : 6"},
 {arab:"وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا", arti:"Barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya.", sumber:"QS. At-Talaq : 2"},
 {arab:"إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ", arti:"Sesungguhnya Allah mencintai hamba yang jika bekerja, ia menyempurnakan pekerjaannya.", sumber:"HR. Thabrani"},
 {arab:"فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ", arti:"Apabila salat telah ditunaikan, bertebaranlah kamu di bumi dan carilah karunia Allah.", sumber:"QS. Al-Jumu'ah : 10"},
 {arab:"مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ", arti:"Tidaklah seseorang memakan makanan yang lebih baik daripada makanan dari hasil kerja tangannya sendiri.", sumber:"HR. Bukhari"},
-{arab:"وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ", arti:"Dan katakanlah: Bekerjalah kamu, maka Allah akan melihat pekerjaanmu.", sumber:"QS. At-Taubah : 105"},
-{arab:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ", arti:"Sesungguhnya Allah tidak akan mengubah keadaan suatu kaum sampai mereka mengubah keadaan diri mereka sendiri.", sumber:"QS. Ar-Ra'd : 11"}
-];
-
-var hariIni = new Date().getDay();
-document.getElementById('teksJalan').innerText = semangat[hariIni];
-document.getElementById('arabAyat').innerText = ayatHarian[hariIni].arab;
-document.getElementById('artiAyat').innerText = '"' + ayatHarian[hariIni].arti + '"';
-document.getElementById('sumberAyat').innerText = "— " + ayatHarian[hariIni].sumber + " —";
-</script>
-</body>
-</html>
+{arab:"وَقُلِ اعْمَلُوا فَسَي
