@@ -17,6 +17,6 @@
 <a class="wa" onclick="k()" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"> HUBUNGI KAMI - BANG AFRI</a>
 <script>
 var hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];var bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];var d=new Date();document.getElementById('tgl').innerText=hari[d.getDay()]+', '+d.getDate()+' '+bln[d.getMonth()]+' '+d.getFullYear();
-function k(){try{var c=new (window.AudioContext||window.webkitAudioContext)();[880,1320,1760].forEach(function(f){var o=c.createOscillator();var g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.12);o.start();o.stop(c.currentTime+0.12)});if(navigator.vibrate)navigator.vibrate(15)}catch(e){}}
+function k(){try{var c=new (window.AudioContext||window.webkitAudioContext)();var len=c.sampleRate*0.06;var buf=c.createBuffer(1,len,c.sampleRate);var ch=buf.getChannelData(0);for(var i=0;i<len;i++){ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}var src=c.createBufferSource();src.buffer=buf;var f=c.createBiquadFilter();f.type='highpass';f.frequency.value=3000;var g=c.createGain();g.gain.value=0.6;src.connect(f);f.connect(g);g.connect(c.destination);src.start();if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}
 </script>
 </body></html>
