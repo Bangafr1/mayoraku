@@ -13,13 +13,15 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
-.marquee{background:#FFD700;color:#7a0000;font-weight:900;font-size:12px;padding:8px 0;overflow:hidden;white-space:nowrap;margin:10px -12px;border-top:2px solid white;border-bottom:2px solid white}
-.marquee span{display:inline-block;animation:jalan 12s linear infinite}
-@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.jackpot{background:#000;border:2px solid #FFD700;border-radius:14px;text-align:center;padding:9px 8px;margin-bottom:12px}
-.jackpot small{color:#FFD700;letter-spacing:3px;font-size:10px;font-weight:900}
-.jackpot b{color:white;font-size:19px;display:block}
-.jackpot b span{color:#FFD700}
+.marquee{background:#FFD700;color:#7a0000;font-weight:900;font-size:12.5px;padding:9px 0;overflow:hidden;white-space:nowrap;margin:10px -12px;border-top:2px solid white;border-bottom:2px solid white}
+.marquee span{display:inline-block;animation:jalan 18s linear infinite;padding-left:100%}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+/* KOTAK AYAT / HADIS HARIAN */
+.ayatBox{background:#000;border:2px solid #FFD700;border-radius:14px;text-align:center;padding:12px 12px;margin-bottom:12px}
+.ayatBox small{color:#FFD700;letter-spacing:3px;font-size:10px;font-weight:900}
+.ayatArab{font-size:22px;line-height:1.8;color:#fff;direction:rtl;margin:8px 0 6px}
+.ayatArti{color:#FFE27A;font-size:12.5px;line-height:1.5;font-style:italic}
+.ayatSumber{color:#FFD700;font-size:11px;font-weight:900;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .btn{background:white;color:#a80000;text-decoration:none;padding:14px 8px 12px;border-radius:16px;text-align:center;border:2px solid #FFD700;display:block;position:relative;box-shadow:0 5px 0 #7a0000}
 .btn:active{background:#111;color:#FFD700;transform:scale(.95)}
@@ -48,8 +50,16 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <h1>MAYORA<span>KU</span></h1>
 <p>★ PORTAL KARYAWAN MAYORA CIBITUNG ★</p>
 </div>
-<div class="marquee"><span>🔥 SLIP GAJI SUDAH TURUN • CEK SEKARANG • HUBUNGI BANG AFRI KALAU ADA KENDALA • 🔥</span></div>
-<div class="jackpot"><small>★ INFO TERBARU ★</small><b>SLIP GAJI <span>SUDAH TURUN!</span></b></div>
+
+<div class="marquee"><span id="teksJalan">Memuat semangat...</span></div>
+
+<div class="ayatBox">
+<small>★ <span id="labelAyat">AYAT / HADIS HARI INI</span> ★</small>
+<div class="ayatArab" id="arabAyat"></div>
+<div class="ayatArti" id="artiAyat"></div>
+<div class="ayatSumber" id="sumberAyat"></div>
+</div>
+
 <div class="grid">
 <a class="btn" href="https://www.tinyurl.com/HotlineMayoraCBT"><div class="num">1</div><span class="icon">📞</span><b>Hotline Tidak Masuk Kerja</b><small>Izin / Sakit</small></a>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><div class="num">2</div><span class="icon">🏦</span><b>Hibank</b><small>Cek Gaji Masuk</small></a>
@@ -62,5 +72,34 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <div class="banner"><b>🎁 BUTUH BANTUAN? LANGSUNG CHAT BANG AFRI 🎁</b><span>Fast Respon • Senin - Sabtu</span></div>
 <div class="footer">Created by : <span>Bang Afri</span> @2026 • MAYORAKU VIP</div>
 </div>
+
+<script>
+// 0=Minggu, 1=Senin, 2=Selasa, 3=Rabu, 4=Kamis, 5=Jumat, 6=Sabtu
+var semangat = [
+"🔥 MINGGU : Istirahat boleh, semangat jangan kendor. Besok Senin kita gas lagi! 💪",
+"🔥 SENIN : Awali minggu dengan Bismillah. Kerja ikhlas, rezeki berkah. Semangat Mayora! 💪",
+"🔥 SELASA : Capek itu wajar, menyerah itu jangan. Tetap semangat, gaji sudah di depan mata! 💪",
+"🔥 RABU : Setengah minggu sudah lewat. Tinggal sedikit lagi, jangan kasih kendor! 💪",
+"🔥 KAMIS : Kerja keras hari ini, adalah tabungan untuk masa depan keluarga. Semangat! 💪",
+"🔥 JUMAT : Jumat Berkah! Kerja niat ibadah, pulang bawa berkah untuk keluarga. 💪",
+"🔥 SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪"
+];
+
+var ayatHarian = [
+{arab:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", arti:"Sesungguhnya bersama kesulitan ada kemudahan.", sumber:"QS. Al-Insyirah : 6"},
+{arab:"وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا", arti:"Barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya.", sumber:"QS. At-Talaq : 2"},
+{arab:"إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ", arti:"Sesungguhnya Allah mencintai hamba yang jika bekerja, ia menyempurnakan pekerjaannya.", sumber:"HR. Thabrani"},
+{arab:"فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ", arti:"Apabila salat telah ditunaikan, bertebaranlah kamu di bumi dan carilah karunia Allah.", sumber:"QS. Al-Jumu'ah : 10"},
+{arab:"مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ", arti:"Tidaklah seseorang memakan makanan yang lebih baik daripada makanan dari hasil kerja tangannya sendiri.", sumber:"HR. Bukhari"},
+{arab:"وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ", arti:"Dan katakanlah: Bekerjalah kamu, maka Allah akan melihat pekerjaanmu.", sumber:"QS. At-Taubah : 105"},
+{arab:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ", arti:"Sesungguhnya Allah tidak akan mengubah keadaan suatu kaum sampai mereka mengubah keadaan diri mereka sendiri.", sumber:"QS. Ar-Ra'd : 11"}
+];
+
+var hariIni = new Date().getDay();
+document.getElementById('teksJalan').innerText = semangat[hariIni];
+document.getElementById('arabAyat').innerText = ayatHarian[hariIni].arab;
+document.getElementById('artiAyat').innerText = '"' + ayatHarian[hariIni].arti + '"';
+document.getElementById('sumberAyat').innerText = "— " + ayatHarian[hariIni].sumber + " —";
+</script>
 </body>
 </html>
