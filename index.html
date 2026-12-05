@@ -13,7 +13,6 @@ body{background:#D80000;font-family:Arial,sans-serif}
 .header h1{font-size:28px;letter-spacing:4px;color:#fff;margin-top:10px}
 .header h1 span{color:#FFD700;text-shadow:0 0 12px #FFD700}
 .header p{font-size:10px;letter-spacing:2px;color:#FFD700;font-weight:900;margin-top:4px}
-/* CARA BARU: TANPA JAVASCRIPT BUAT BUKA LAYAR */
 #cekBuka{display:none}
 #layarBuka{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}
 #cekBuka:checked ~ #layarBuka{display:none}
@@ -69,38 +68,4 @@ body{background:#D80000;font-family:Arial,sans-serif}
 <h1>MAYORA<span>KU</span></h1>
 <p>★ PORTAL KARYAWAN MAYORA CIBITUNG ★</p>
 </div>
-<div class="infoMusik"><b>🎵 LAGU MELLOW OTOMATIS DIPUTAR 🎵</b><small id="judulLagu">Klik MASUK untuk nyalakan musik</small></div>
-<div class="marquee"><span>🔥 SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪 • 🔥 SEMANGAT MAYORA CIBITUNG! •</span></div>
-<div class="ayatBox">
-<small>★ AYAT / HADIS HARI INI ★</small>
-<div class="ayatArab">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
-<div class="ayatArti">"Sesungguhnya bersama kesulitan ada kemudahan."</div>
-<div class="ayatSumber">— QS. Al-Insyirah : 6 —</div>
-</div>
-<div class="grid">
-<a class="btn" href="https://www.tinyurl.com/HotlineMayoraCBT"><div class="num">1</div><span class="icon">📞</span><b>Hotline Tidak Masuk Kerja</b><small>Izin / Sakit</small></a>
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><div class="num">2</div><span class="icon">🏦</span><b>Hibank</b><small>Cek Gaji Masuk</small></a>
-<a class="btn hot" href="https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"><div class="num">3</div><span class="icon">💰</span><b>DOWNLOAD SLIP GAJI - BUKA EMAIL</b><small>⚡ Klik Disini • Paling Penting! ⚡</small></a>
-<a class="btn" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"><div class="num">4</div><span class="icon">🧾</span><b>Pelaporan SPT Tahunan</b><small>Pajak</small></a>
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.bpjstku"><div class="num">5</div><span class="icon">🛡️</span><b>Cek Saldo JAMSOSTEK</b><small>BPJS TK</small></a>
-<a class="btn" href="https://play.google.com/store/apps/details?id=app.bpjs.mobile"><div class="num">6</div><span class="icon">🏥</span><b>BPJS Kesehatan</b><small>Berobat</small></a>
-<a class="btn wa" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri%2C%20saya%20mau%20tanya%20tentang%20MAYORAKU" target="_blank"><div class="num">7</div><span class="icon">💬</span><b>HUBUNGI KAMI</b><small>Chat WA Bang Afri</small></a>
-</div>
-<div class="banner"><b>🎁 BUTUH BANTUAN? LANGSUNG CHAT BANG AFRI 🎁</b><span>Fast Respon • Senin - Sabtu</span></div>
-<div class="footer">Created by : <span>Bang Afri</span> @2026 • MAYORAKU VIP</div>
-</div>
-<script>
-function nyalakanMusik(){
-  try{
-    var audio = document.getElementById('pemutar');
-    var daftar = ["lagu1.mp3","lagu2.mp3","lagu3.mp3"];
-    var judul = ["Celine Dion - My Heart Will Go On","Whitney Houston - I Will Always Love You","Bryan Adams - Everything I Do"];
-    var i = 0;
-    function mainkan(n){ audio.src = daftar[n]; audio.volume = 1; audio.play(); document.getElementById('judulLagu').innerText = "🎵 Sedang diputar: " + judul[n]; }
-    mainkan(0);
-    audio.onended = function(){ i = (i+1)%3; mainkan(i); };
-  }catch(e){}
-}
-</script>
-</body>
-</html>
+<div class="infoMusik"><b>🎵 LAGU MELLOW OTOMATIS DIPUTAR 🎵
