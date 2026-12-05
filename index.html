@@ -1,82 +1,60 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAYORAKU VIP</title>
+<title>MAYORAKU</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(135deg,#D80000,#8B0000,#FF4500,#D80000);background-size:300% 300%;animation:bg 8s ease infinite;font-family:Arial;color:#fff;overflow-x:hidden}
-@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.w{max-width:430px;margin:auto;padding:0 14px 20px;text-align:center;position:relative;z-index:2}
-.bubble{position:fixed;border-radius:50%;background:rgba(255,215,0,.25);animation:naik 6s linear infinite;z-index:1}
-@keyframes naik{0%{transform:translateY(100vh) scale(.5);opacity:0}50%{opacity:1}100%{transform:translateY(-100px) scale(1.2);opacity:0}}
-#cek{display:none}
-#buka{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-#cek:checked~#buka{display:none}
-#buka .disc{font-size:80px;animation:puter 3s linear infinite}
-@keyframes puter{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-#buka b{color:#FFD700;font-size:20px;margin:12px 0 6px;letter-spacing:1px}
-#tombol{background:linear-gradient(45deg,#FFD700,#FFA500);color:#7a0000;padding:16px 28px;border-radius:30px;font-weight:900;margin-top:16px;box-shadow:0 0 25px #FFD700;animation:denyut 1.2s infinite}
-@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.hd img{width:110px;height:110px;border-radius:50%;border:4px solid #FFD700;box-shadow:0 0 35px #FFD700;animation:melayang 3s ease-in-out infinite;margin-top:14px}
-@keyframes melayang{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.hd h1{font-size:32px;letter-spacing:5px;margin-top:10px;background:linear-gradient(90deg,#fff,#FFD700,#fff,#FFD700);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:kilau 3s linear infinite;font-weight:900}
-@keyframes kilau{to{background-position:200% center}}
-.hd p{color:#FFD700;font-size:10px;font-weight:900;letter-spacing:2px;margin-top:4px}
-.info{background:rgba(0,0,0,.75);backdrop-filter:blur(5px);border:2px solid #FFD700;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 0 20px rgba(255,215,0,.4)}
-.info b{color:#FFD700;font-size:13px}
-.info small{font-size:11px}
-.info .eq{display:flex;gap:4px;justify-content:center;margin-top:8px}
-.info .eq i{display:block;width:5px;background:#FFD700;border-radius:3px;animation:eq 0.8s ease-in-out infinite}
-.info .eq i:nth-child(1){height:14px}.info .eq i:nth-child(2){height:22px;animation-delay:.1s}.info .eq i:nth-child(3){height:10px;animation-delay:.2s}.info .eq i:nth-child(4){height:20px;animation-delay:.3s}.info .eq i:nth-child(5){height:12px;animation-delay:.4s}
-@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.2)}}
-.marquee{background:#FFD700;color:#7a0000;font-weight:900;font-size:12px;padding:10px 0;overflow:hidden;white-space:nowrap;margin:10px -14px;border-top:2px solid #fff;border-bottom:2px solid #fff;box-shadow:0 4px 15px rgba(0,0,0,.4)}
-.marquee span{display:inline-block;animation:jalan 16s linear infinite;padding-left:100%}
+body{background:#F2F3F7;font-family:'Segoe UI',Arial,sans-serif;color:#1A1A1A}
+.top{background:linear-gradient(135deg,#D80000,#B80000 60%,#FF3D00);border-radius:0 0 32px 32px;padding:28px 18px 34px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.top:before{content:'';position:absolute;width:220px;height:220px;background:rgba(255,255,255,.12);border-radius:50%;top:-80px;right:-60px}
+.top:after{content:'';position:absolute;width:160px;height:160px;background:rgba(255,215,0,.25);border-radius:50%;bottom:-70px;left:-40px}
+.top img{width:92px;height:92px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 10px 25px rgba(0,0,0,.3);position:relative;z-index:2;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.top h1{font-size:30px;letter-spacing:6px;margin-top:12px;position:relative;z-index:2;font-weight:900}
+.top h1 span{color:#FFD700}
+.top p{font-size:10px;letter-spacing:2px;opacity:.9;margin-top:5px;position:relative;z-index:2;font-weight:700}
+.w{max-width:430px;margin:-18px auto 0;padding:0 16px 24px;position:relative;z-index:3}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 25px rgba(0,0,0,.07);margin-bottom:14px;animation:muncul .6s ease both}
+@keyframes muncul{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(4){animation-delay:.3s}.card:nth-child(5){animation-delay:.4s}
+.marquee{background:#FFF3CD;border:1px solid #FFE69C;border-radius:14px;padding:10px;overflow:hidden;white-space:nowrap;color:#7A4A00;font-size:12px;font-weight:700}
+.marquee span{display:inline-block;animation:jalan 18s linear infinite;padding-left:100%}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.ayat{background:linear-gradient(135deg,#000,#1a1a1a);border:2px solid #FFD700;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 0 25px rgba(255,215,0,.3);animation:cahaya 2.5s ease-in-out infinite}
-@keyframes cahaya{0%,100%{box-shadow:0 0 10px rgba(255,215,0,.2)}50%{box-shadow:0 0 25px rgba(255,215,0,.6)}}
-.ayat small{color:#FFD700;letter-spacing:3px;font-size:10px;font-weight:900}
-.ayat .ar{font-size:24px;margin:8px 0}
-.ayat .arti{color:#FFE27A;font-size:12px;font-style:italic}
+.ayat{text-align:center}
+.ayat small{color:#D80000;letter-spacing:3px;font-size:10px;font-weight:900}
+.ayat .ar{font-size:23px;margin:8px 0;line-height:1.7}
+.ayat .arti{color:#555;font-size:12.5px;font-style:italic;line-height:1.5}
+.ayat .src{color:#D80000;font-size:11px;font-weight:900;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{background:rgba(255,255,255,.95);color:#a80000;text-decoration:none;padding:16px 8px;border-radius:18px;border:2px solid #FFD700;position:relative;overflow:hidden;display:block;box-shadow:0 6px 0 #7a0000;transition:.2s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a0000}
-.btn:before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
-@keyframes shine{0%{left:-100%}60%,100%{left:150%}}
-.btn .ic{font-size:40px;display:block;margin-bottom:6px;animation:goyang 2s ease-in-out infinite}
-@keyframes goyang{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.1)}}
-.btn b{display:block;font-size:13px;line-height:1.3}
-.btn small{font-size:11px;color:#777;display:block;margin-top:4px}
-.num{position:absolute;top:6px;left:7px;background:#b70000;color:#FFD700;width:24px;height:24px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:900;border:1px solid #FFD700;z-index:2}
-.hot{grid-column:span 2;background:linear-gradient(45deg,#FFD700,#FFA500,#FFD700)!important;background-size:200% auto!important;animation:kilau 2s linear infinite;box-shadow:0 6px 0 #7a0000,0 0 25px #FFD700}
-.hot b{font-size:16px;color:#7a0000}
-.hot small{color:#7a0000!important;font-weight:800}
-.wa{background:linear-gradient(135deg,#25D366,#128C7E)!important;color:#fff!important;border-color:#fff!important}
-.wa b{color:#fff}.wa small{color:#d6ffe2!important}
-.banner{margin-top:14px;background:linear-gradient(45deg,#FFD700,#FFF176,#FFD700);background-size:200% auto;animation:kilau 3s linear infinite;border-radius:16px;padding:13px 8px;border:2px solid #fff;box-shadow:0 0 20px rgba(255,215,0,.6)}
-.banner b{color:#7a0000;font-size:13px}
-.musikBtn{position:fixed;bottom:16px;right:16px;z-index:999;background:linear-gradient(45deg,#FFD700,#FFA500);color:#7a0000;padding:13px 17px;border-radius:30px;font-weight:900;font-size:14px;box-shadow:0 5px 15px rgba(0,0,0,.5);cursor:pointer;animation:denyut 1.5s infinite}
+.btn{background:#fff;text-decoration:none;color:#1A1A1A;border-radius:20px;padding:18px 10px 14px;text-align:center;display:block;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.06);border:1px solid #F0F0F0;transition:.2s;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.btn .ic{font-size:34px;display:block;margin-bottom:8px}
+.btn b{font-size:13px;line-height:1.3;display:block}
+.btn small{font-size:11px;color:#888;display:block;margin-top:4px}
+.num{position:absolute;top:8px;left:8px;background:#F2F3F7;color:#D80000;width:22px;height:22px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.hot{grid-column:span 2;background:linear-gradient(135deg,#FFD700,#FFA500)!important;border:none!important;color:#5A2A00;box-shadow:0 10px 22px rgba(255,170,0,.35)}
+.hot b{font-size:15px}.hot small{color:#7A4A00!important;font-weight:800}
+.hot .num{background:#fff;color:#D80000}
+.wa{grid-column:span 2;background:linear-gradient(135deg,#25D366,#128C7E)!important;border:none!important;color:#fff!important;box-shadow:0 10px 22px rgba(37,211,102,.35)}
+.wa b{color:#fff}.wa small{color:#D6FFE2!important}.wa .num{background:#fff;color:#128C7E}
+.banner{background:#1A1A1A;color:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.banner b{font-size:13px}.banner span{font-size:11px;color:#FFD700;display:block;margin-top:3px}
+.footer{text-align:center;color:#999;font-size:11px;margin-top:14px}
+.footer b{color:#D80000}
 </style></head><body>
-<div class="bubble" style="left:10%;width:20px;height:20px"></div><div class="bubble" style="left:70%;width:14px;height:14px;animation-delay:1s"></div><div class="bubble" style="left:40%;width:26px;height:26px;animation-delay:2s"></div><div class="bubble" style="left:85%;width:12px;height:12px;animation-delay:3s"></div>
-<input type="checkbox" id="cek">
-<label id="buka" for="cek" onclick="m()"><div class="disc">💿</div><b>SELAMAT DATANG DI MAYORAKU VIP</b><p style="font-size:13px;line-height:1.6">Portal Karyawan Mayora Cibitung<br>Klik untuk masuk</p><span id="tombol">▶️ MASUK & NYALAKAN MUSIK</span></label>
-<div style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0.01"><iframe id="yt" width="300" height="200" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="top"><img src="logo.png"><h1>MAYORA<span>KU</span></h1><p>PORTAL KARYAWAN MAYORA CIBITUNG</p></div>
 <div class="w">
-<div class="hd"><img src="logo.png"><h1>MAYORAKU</h1><p>✦ PORTAL KARYAWAN MAYORA CIBITUNG ✦</p></div>
-<div class="info"><b>🎵 MY HEART WILL GO ON - YOUTUBE 🎵</b><br><small id="j">Klik MASUK untuk nyalakan musik</small><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="marquee"><span>🔥 SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪 • SLIP GAJI SUDAH TURUN, CEK EMAIL KALIAN! • SEMANGAT MAYORA CIBITUNG! •</span></div>
-<div class="ayat"><small>★ AYAT HARI INI ★</small><div class="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="arti">"Sesungguhnya bersama kesulitan ada kemudahan."</div><div style="color:#FFD700;font-size:11px;font-weight:900;margin-top:6px">— QS. Al-Insyirah : 6 —</div></div>
+<div class="card marquee"><span>✨ SABTU : Sabtu tetap semangat! Yang lain libur, kita tetap produktif. Mayora Juara! 💪 • SLIP GAJI SUDAH TURUN, CEK EMAIL KALIAN! •</span></div>
+<div class="card ayat"><small>AYAT HARI INI</small><div class="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="arti">"Sesungguhnya bersama kesulitan ada kemudahan."</div><div class="src">QS. Al-Insyirah : 6</div></div>
 <div class="grid">
-<a class="btn" href="https://www.tinyurl.com/HotlineMayoraCBT"><div class="num">1</div><span class="ic">📞</span><b>Hotline Tidak Masuk Kerja</b><small>Izin / Sakit</small></a>
+<a class="btn" href="https://www.tinyurl.com/HotlineMayoraCBT"><div class="num">1</div><span class="ic">📞</span><b>Hotline Izin</b><small>Izin / Sakit</small></a>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><div class="num">2</div><span class="ic">🏦</span><b>Hibank</b><small>Cek Gaji Masuk</small></a>
-<a class="btn hot" href="https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"><div class="num">3</div><span class="ic">💰</span><b>DOWNLOAD SLIP GAJI - BUKA EMAIL</b><small>⚡ Klik Disini • Paling Penting! ⚡</small></a>
+<a class="btn hot" href="https://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora"><div class="num">3</div><span class="ic">💰</span><b>DOWNLOAD SLIP GAJI</b><small>Buka Email • Paling Penting!</small></a>
 <a class="btn" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"><div class="num">4</div><span class="ic">🧾</span><b>SPT Tahunan</b><small>Pajak</small></a>
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.bpjstku"><div class="num">5</div><span class="ic">🛡️</span><b>JAMSOSTEK</b><small>BPJS TK</small></a>
 <a class="btn" href="https://play.google.com/store/apps/details?id=app.bpjs.mobile"><div class="num">6</div><span class="ic">🏥</span><b>BPJS Kesehatan</b><small>Berobat</small></a>
-<a class="btn wa" style="grid-column:span 2" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri%2C%20saya%20mau%20tanya%20tentang%20MAYORAKU"><div class="num">7</div><span class="ic">💬</span><b>HUBUNGI KAMI - WA BANG AFRI</b><small>Fast Respon • Senin - Sabtu</small></a>
+<a class="btn wa" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri%2C%20saya%20mau%20tanya%20tentang%20MAYORAKU"><div class="num">7</div><span class="ic">💬</span><b>HUBUNGI KAMI - WA BANG AFRI</b><small>Fast Respon • Senin - Sabtu</small></a>
 </div>
-<a href="https://youtu.be/idok6ytvDJA" target="_blank" style="display:block;background:#FF0000;color:#fff;text-decoration:none;padding:13px;border-radius:14px;font-weight:900;font-size:13px;margin-top:12px;box-shadow:0 5px 0 #7a0000">▶️ BUKA LAGU DI YOUTUBE</a>
-<div class="banner"><b>🎁 BUTUH BANTUAN? LANGSUNG CHAT BANG AFRI 🎁</b></div>
-<p style="color:#FFD700;font-size:11px;margin-top:14px;font-weight:900">Created by : Bang Afri @2026 • MAYORAKU VIP ✨</p>
+<div class="card banner"><b>Butuh Bantuan? Chat Bang Afri</b><span>Klik tombol WhatsApp di atas • Fast Respon</span></div>
+<div class="footer">Created by <b>Bang Afri</b> • MAYORAKU @2026</div>
 </div>
-<div class="musikBtn" onclick="m()">🔊 PUTAR MUSIK</div>
-<script>
-function m(){try{var y=document.getElementById('yt');var j=document.getElementById('j');y.src="https://
+</body></html>
