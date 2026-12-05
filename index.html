@@ -12,10 +12,8 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#b70000;font-family:Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
   .header{text-align:center;color:white;padding:15px 0 8px}
-  .logo-box{background:white;display:inline-block;padding:10px 20px 6px;border-radius:16px;margin-bottom:8px;min-width:180px;min-height:90px}
-  .logo-box img{height:90px;display:block;margin:0 auto}
-  .logo-fallback{font-size:32px;font-weight:900;color:#b70000;line-height:90px}
-  .logo-fallback span{color:#0056b3}
+  .logo-box{background:white;display:inline-block;padding:10px 20px 8px;border-radius:16px;margin-bottom:8px}
+  .logo-box img{height:95px;display:block;margin:0 auto}
   .header p{font-size:10px;letter-spacing:2px;font-weight:bold;margin-top:5px}
   .main{flex:1;padding:12px 16px;max-width:480px;width:100%;margin:0 auto}
   .btn{display:block;background:white;color:#b70000;text-decoration:none;text-align:center;padding:13px 10px;border-radius:12px;margin-bottom:10px;font-weight:bold;font-size:14px}
@@ -30,8 +28,7 @@
 <body>
 <div class="header">
   <div class="logo-box">
-    <img src="logo.png" onerror="this.onerror=null; this.src='logo.jpg'; this.onerror=function(){this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';}" alt="">
-    <div id="fallbackLogo" class="logo-fallback" style="display:none"><span>MAY</span>ORAKU</div>
+    <img src="logo.png" alt="MAYORAKU">
   </div>
   <p>PORTAL KARYAWAN MAYORA CIBITUNG</p>
 </div>
