@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>MAYORAKU</title>
 <style>
@@ -7,22 +9,30 @@
 body{background:#000;display:flex;justify-content:center}
 .phone{width:100%;max-width:420px;height:100dvh;display:flex;flex-direction:column;padding:8px 14px 5px;overflow:hidden;background:linear-gradient(160deg,#050505,#1a1405,#000)}
 .top{text-align:center}
-.logo{width:66px;height:66px;border-radius:50%;border:3px solid #D4AF37;background:#fff;object-fit:cover}
+
+/* LOGO - TETAP ADA */
+.logo-wrap{width:66px;height:66px;margin:0 auto;border-radius:50%;border:3px solid #D4AF37;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 18px #FFD700}
+.logo-wrap img{width:100%;height:100%;object-fit:cover}
+
 h1{font-family:Georgia,serif;font-size:19px;color:#E8D48A;margin:5px 0;text-shadow:0 0 12px #FFD700}
-/* JAM DIPERKECIL */
-.jambox{text-align:center;margin:5px 0 5px;padding:4px;border:1.5px solid #D4AF37;border-radius:9px;background:rgba(0,0,0,.5)}
+
+/* JAM - DIPERKECIL */
+.jambox{text-align:center;margin:5px 0;padding:4px;border:1.5px solid #D4AF37;border-radius:9px;background:rgba(0,0,0,.5)}
 #tgl{font-size:10px;font-weight:700;color:#FFE9A8}
 #jam{font-size:14px;font-weight:800;color:#FFD700;letter-spacing:2px}
-/* TEKS BERJALAN PENYEMANGAT */
-.motivasi{background:#000;color:#FFD700;font-weight:700;font-size:10px;padding:4px;border-radius:8px;overflow:hidden;white-space:nowrap;margin-bottom:6px;border:1px solid rgba(212,175,55,.5)}
+
+/* TEKS BERJALAN - PENYEMANGAT GANTI TIAP HARI */
+.motivasi{background:#000;color:#FFD700;font-weight:700;font-size:10px;padding:4px;border-radius:8px;overflow:hidden;white-space:nowrap;margin-bottom:6px;border:1px solid #D4AF37}
 .motivasi span{display:inline-block;animation:jalan 18s linear infinite;white-space:nowrap}
 @keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:7px}
 .card{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #D4AF37;border-radius:11px;background:#0a0a0a;color:#F5E6A8;text-align:center;font-size:11px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
 .card:active{transform:scale(.97);background:#1a1405}
 .card b{font-size:26px;margin-bottom:3px}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:9px;border-radius:10px;background:#0d0d0d;border:1.5px solid #D4AF37;color:#F5E6A8;text-decoration:none;font-weight:700;font-size:13px}
 .foot{text-align:center;margin-top:5px;font-size:10px;color:#C9B45A}
+
 #kalkulator{display:none;flex:1;min-height:0;flex-direction:column}
 .kalk-box{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border:2px solid #D4AF37;border-radius:12px;padding:16px;background:rgba(0,0,0,.5)}
 .kalk-box h2{text-align:center;color:#E8D48A;font-size:17px}
@@ -30,6 +40,4 @@ h1{font-family:Georgia,serif;font-size:19px;color:#E8D48A;margin:5px 0;text-shad
 .kalk-box input{width:100%;padding:12px;border-radius:9px;border:1.5px solid #D4AF37;background:#000;color:#fff;font-size:16px;outline:none}
 .kalk-box input::placeholder{color:#888}
 .btn-hitung{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#B8860B,#F5D67B,#B8860B);font-weight:800;font-size:15px}
-#hasil{display:none;text-align:center;background:#1a1405;border:1.5px solid #D4AF37;border-radius:10px;padding:12px;color:#F5E6A8}
-#hasil b{font-size:22px;color:#FFD700}
-.btn-back{margin-top:7
+#hasil{display:none;text-align:center;background:#1a1405;border:1.5px solid #D4AF37;border-radius:10px;padding:12px;color:#F5
