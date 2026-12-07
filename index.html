@@ -9,12 +9,8 @@
 body{background:#000;color:#f5d67b;min-height:100vh;background-image:radial-gradient(circle at 20% 10%,#2a2100 0%,#000 45%),linear-gradient(135deg,#0a0a0a,#1a1405,#000);padding:20px 14px 10px}
 .phone{max-width:420px;margin:0 auto}
 .logo-wrap{text-align:center}
-/* LOGO TANPA FILE GAMBAR - PASTI MUNCUL */
-.logo-css{width:210px;height:78px;margin:0 auto;background:#fff;border:4px solid #d4af37;border-radius:50px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 0 25px #d4af37;position:relative;padding-bottom:10px}
-.logo-m{width:40px;height:40px;min-width:40px;background:#e60000;color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:Georgia,serif}
-.logo-text{font-family:Georgia,serif;font-weight:900;font-size:24px;color:#e60000;letter-spacing:-1px}
-.logo-sub{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:3px;color:#e60000;font-weight:700}
-h1{text-align:center;font-family:Georgia,serif;font-size:26px;letter-spacing:1px;line-height:1.2;margin:14px 0 6px;color:#f0d98c;text-shadow:0 0 15px #d4af37}
+.logo-svg{width:170px;height:170px;filter:drop-shadow(0 0 18px rgba(212,175,55,.6))}
+h1{text-align:center;font-family:Georgia,serif;font-size:26px;letter-spacing:1px;line-height:1.2;margin:10px 0 6px;color:#f0d98c;text-shadow:0 0 15px #d4af37}
 .greet{text-align:center;color:#ffe9a8;font-size:16px;margin-bottom:18px;line-height:1.5}
 .card{background:linear-gradient(145deg,#111,#1e1808);border:1.5px solid #d4af37;border-radius:14px;padding:22px 10px;text-align:center;box-shadow:0 0 18px rgba(212,175,55,.25);cursor:pointer}
 .card:active{transform:scale(.97)}
@@ -25,7 +21,7 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #d4af37;backgr
 input::placeholder{color:#aaa}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#b8860b,#f5d67b,#b8860b);color:#000;font-weight:800;font-size:16px;cursor:pointer}
 .support{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:16px;border:1.5px solid #d4af37;border-radius:14px;background:linear-gradient(145deg,#111,#1e1808);color:#f5d67b;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 0 18px rgba(212,175,55,.4)}
-.footer{text-align:center;margin-top:18px;padding-bottom:8px;font-size:13px;color:#d4af37;letter-spacing:.3px}
+.footer{text-align:center;margin-top:18px;padding-bottom:8px;font-size:13px;color:#d4af37}
 .small{text-align:center;font-size:13px;margin-top:12px;color:#ccc}
 .small a{color:#f5d67b}
 .hidden{display:none}
@@ -34,10 +30,34 @@ input::placeholder{color:#aaa}
 <body>
 <div class="phone">
 
+<!-- LOGO ASLI - SVG, TANPA FILE GAMBAR -->
+<!-- Pakai blok ini di 2 tempat: Sign Up & Home -->
+
 <!-- SIGN UP / DAFTAR -->
 <div id="signupPage">
   <div class="logo-wrap">
-    <div class="logo-css"><span class="logo-m">M</span><span class="logo-text">MAYORAKU</span><span class="logo-sub">MAYORA INDAH</span></div>
+    <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gold" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#FFD700"/><stop offset="55%" stop-color="#E6A800"/><stop offset="100%" stop-color="#B8860B"/></radialGradient>
+        <clipPath id="dotClip"><circle cx="100" cy="52" r="22"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="96" fill="url(#gold)"/>
+      <circle cx="100" cy="100" r="84" fill="#fff"/>
+      <!-- Ikon M merah -->
+      <path d="M70 88 Q100 88 100 118 L100 138 L70 138 Z" fill="#D5001A"/>
+      <path d="M130 88 Q100 88 100 118 L100 138 L130 138 Z" fill="#D5001A"/>
+      <!-- Bulatan garis-garis -->
+      <g clip-path="url(#dotClip)">
+        <circle cx="100" cy="52" r="22" fill="#D5001A"/>
+        <rect x="70" y="32" width="60" height="3" fill="#fff"/>
+        <rect x="70" y="39" width="60" height="3" fill="#fff"/>
+        <rect x="70" y="46" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="53" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="60" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="67" width="60" height="2.5" fill="#fff"/>
+      </g>
+      <text x="100" y="172" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="900" fill="#D5001A" letter-spacing="1">MAYORAKU</text>
+    </svg>
   </div>
   <h1>PORTAL KARYAWAN<br>MAYORA CIBITUNG</h1>
   <p class="greet">Selamat Datang di MAYORAKU<br>Daftar Akun Baru</p>
@@ -55,7 +75,26 @@ input::placeholder{color:#aaa}
 <!-- HALAMAN UTAMA SETELAH MASUK -->
 <div id="homePage" class="hidden">
   <div class="logo-wrap">
-    <div class="logo-css"><span class="logo-m">M</span><span class="logo-text">MAYORAKU</span><span class="logo-sub">MAYORA INDAH</span></div>
+    <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gold2" cx="50%" cy="35%" r="80%"><stop offset="0%" stop-color="#FFD700"/><stop offset="55%" stop-color="#E6A800"/><stop offset="100%" stop-color="#B8860B"/></radialGradient>
+        <clipPath id="dotClip2"><circle cx="100" cy="52" r="22"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="96" fill="url(#gold2)"/>
+      <circle cx="100" cy="100" r="84" fill="#fff"/>
+      <path d="M70 88 Q100 88 100 118 L100 138 L70 138 Z" fill="#D5001A"/>
+      <path d="M130 88 Q100 88 100 118 L100 138 L130 138 Z" fill="#D5001A"/>
+      <g clip-path="url(#dotClip2)">
+        <circle cx="100" cy="52" r="22" fill="#D5001A"/>
+        <rect x="70" y="32" width="60" height="3" fill="#fff"/>
+        <rect x="70" y="39" width="60" height="3" fill="#fff"/>
+        <rect x="70" y="46" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="53" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="60" width="60" height="2.5" fill="#fff"/>
+        <rect x="70" y="67" width="60" height="2.5" fill="#fff"/>
+      </g>
+      <text x="100" y="172" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="900" fill="#D5001A" letter-spacing="1">MAYORAKU</text>
+    </svg>
   </div>
   <h1>PORTAL KARYAWAN<br>MAYORA CIBITUNG</h1>
   <p class="greet">Selamat Pagi, <span id="namaUser">Budi</span>!</p>
@@ -77,4 +116,15 @@ input::placeholder{color:#aaa}
 </div>
 <script>
 function daftar(){
-  const n=document.get
+  const n=document.getElementById('nama').value.trim();
+  if(!n){alert('Isi Nama Lengkap dulu, Bang!');return;}
+  document.getElementById('namaUser').innerText=n.split(' ')[0];
+  document.getElementById('signupPage').classList.add('hidden');
+  document.getElementById('homePage').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function showHome(e){e.preventDefault();document.getElementById('signupPage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');}
+function buka(menu){alert(menu+' - Fitur ini akan dibuka, Bang!');}
+</script>
+</body>
+</html>
