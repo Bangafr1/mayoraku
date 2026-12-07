@@ -13,28 +13,67 @@ h1{font-family:Georgia,serif;font-size:19px;color:#E8D48A;margin:5px 0;text-shad
 #tgl{font-size:11px;font-weight:700;color:#FFE9A8}
 #jam{font-size:20px;font-weight:800;color:#FFD700;letter-spacing:2px}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:7px}
-.card{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #D4AF37;border-radius:11px;background:#0a0a0a;color:#F5E6A8;text-align:center;font-size:11px;font-weight:600;line-height:1.2}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #D4AF37;border-radius:11px;background:#0a0a0a;color:#F5E6A8;text-align:center;font-size:11px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.card:active{transform:scale(.97);background:#1a1405}
 .card b{font-size:26px;margin-bottom:3px}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:9px;border-radius:10px;background:#0d0d0d;border:1.5px solid #D4AF37;color:#F5E6A8;text-decoration:none;font-weight:700;font-size:13px}
 .foot{text-align:center;margin-top:5px;font-size:10px;color:#C9B45A}
+/* HALAMAN KALKULATOR */
+#kalkulator{display:none;flex:1;min-height:0;flex-direction:column}
+.kalk-box{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border:2px solid #D4AF37;border-radius:12px;padding:16px;background:rgba(0,0,0,.5)}
+.kalk-box h2{text-align:center;color:#E8D48A;font-size:17px}
+.kalk-box label{color:#F5E6A8;font-size:12px;font-weight:700}
+.kalk-box input{width:100%;padding:12px;border-radius:9px;border:1.5px solid #D4AF37;background:#000;color:#fff;font-size:16px;outline:none}
+.kalk-box input::placeholder{color:#888}
+.btn-hitung{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#B8860B,#F5D67B,#B8860B);font-weight:800;font-size:15px}
+#hasil{display:none;text-align:center;background:#1a1405;border:1.5px solid #D4AF37;border-radius:10px;padding:12px;color:#F5E6A8}
+#hasil b{font-size:22px;color:#FFD700}
+.btn-back{margin-top:7px;padding:10px;border-radius:10px;background:#0d0d0d;border:1.5px solid #D4AF37;color:#F5E6A8;text-align:center;font-weight:700;font-size:13px;cursor:pointer}
+.hidden{display:none!important}
 </style></head>
 <body><div class="phone">
+<!-- HALAMAN UTAMA -->
+<div id="home" style="display:flex;flex-direction:column;flex:1;min-height:0">
 <div class="top">
 <img class="logo" src="logo.jpg">
 <h1>PORTAL KARYAWAN<br>MAYORA CIBITUNG</h1>
 <div class="jambox"><div id="tgl">Senin, 7 Desember 2026</div><div id="jam">00:00:00 WIB</div></div>
 </div>
 <div class="grid">
-<div class="card"><b>📞</b>Hotline Izin Tidak<br>Masuk Kerja</div>
-<div class="card"><b>🏦</b>Hibank</div>
-<div class="card"><b>📄</b>Download<br>Slip Gaji</div>
-<div class="card"><b>🧮</b>Kalkulator Lembur</div>
-<div class="card"><b>🛡️</b>JAMSOSTEK</div>
-<div class="card"><b>📋</b>Lapor SPT Tahunan<br>Pribadi</div>
-<div class="card"><b>🏥</b>BPJS</div>
-<div class="card"><b>▶️</b>Video Tutorial<br>Pengisian SPT</div>
+<a class="card" href="https://www.tinyurl.com/HotlineMayoraCBT" target="_blank"><b>📞</b>Hotline Izin Tidak<br>Masuk Kerja</a>
+<a class="card" href="https://play.google.com/store/apps/details?id=com.hibank.mobile" target="_blank"><b>🏦</b>Hibank</a>
+<a class="card" href="https://mail.google.com/mail/u/0/#search/epayroll" target="_blank"><b>📄</b>Download<br>Slip Gaji</a>
+<div class="card" onclick="bukaKalkulator()"><b>🧮</b>Kalkulator Lembur</div>
+<a class="card" href="https://play.google.com/store/apps/details?id=com.bpjstku" target="_blank"><b>🛡️</b>JAMSOSTEK</a>
+<a class="card" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login" target="_blank"><b>📋</b>Lapor SPT Tahunan<br>Pribadi</a>
+<a class="card" href="https://play.google.com/store/apps/details?id=com.bpjstku" target="_blank"><b>🏥</b>BPJS</a>
+<a class="card" href="https://youtu.be/Kht4xTw8f1s?si=zWR-zeyYHEPc_tcR" target="_blank"><b>▶️</b>Video Tutorial<br>Pengisian SPT</a>
 </div>
 <a class="wa" href="https://wa.me/6285886601086?text=Halo%20Bang%20Afri%2C%20saya%20butuh%20bantuan%20MAYORAKU" target="_blank">💬 Contact Support</a>
+</div>
+
+<!-- HALAMAN KALKULATOR LEMBUR -->
+<div id="kalkulator">
+<div class="top">
+<img class="logo" src="logo.jpg">
+<h1>KALKULATOR LEMBUR</h1>
+<div class="jambox"><div id="tgl2">Senin, 7 Desember 2026</div><div id="jam2">00:00:00 WIB</div></div>
+</div>
+<div class="kalk-box">
+<h2>Gaji Pokok x Jam Lembur / 173</h2>
+<label>GAJI POKOK (Rp)</label>
+<input id="gaji" type="number" inputmode="numeric" placeholder="Contoh: 5500000">
+<label>TOTAL JAM LEMBUR</label>
+<input id="jamLembur" type="number" inputmode="decimal" placeholder="Contoh: 10">
+<button class="btn-hitung" onclick="hitung()">HITUNG LEMBUR</button>
+<div id="hasil">
+Uang Lembur Kamu:<br><b id="hasilRp">Rp 0</b><br>
+<span id="hasilDetail" style="font-size:11px;color:#ccc"></span>
+</div>
+</div>
+<div class="btn-back" onclick="tutupKalkulator()">⬅ Kembali ke Menu</div>
+</div>
+
 <div class="foot">Created by : Bang Afri @2026</div>
 </div>
 <script>
@@ -42,9 +81,30 @@ function j(){
 var n=new Date();
 var h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][n.getDay()];
 var b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][n.getMonth()];
-document.getElementById('tgl').textContent=h+', '+n.getDate()+' '+b+' '+n.getFullYear();
+var t=h+', '+n.getDate()+' '+b+' '+n.getFullYear();
 var a=String(n.getHours()).padStart(2,'0'),c=String(n.getMinutes()).padStart(2,'0'),d=String(n.getSeconds()).padStart(2,'0');
-document.getElementById('jam').textContent=a+':'+c+':'+d+' WIB';
+var jam=a+':'+c+':'+d+' WIB';
+document.getElementById('tgl').textContent=t;
+document.getElementById('jam').textContent=jam;
+document.getElementById('tgl2').textContent=t;
+document.getElementById('jam2').textContent=jam;
 }
 j();setInterval(j,1000);
+function bukaKalkulator(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('kalkulator').style.display='flex';
+}
+function tutupKalkulator(){
+document.getElementById('kalkulator').style.display='none';
+document.getElementById('home').classList.remove('hidden');
+}
+function hitung(){
+var gaji=parseFloat(document.getElementById('gaji').value);
+var jamL=parseFloat(document.getElementById('jamLembur').value);
+if(!gaji||!jamL){alert('Isi Gaji Pokok dan Jam Lembur dulu, Bang!');return;}
+var total=gaji*jamL/173;
+document.getElementById('hasil').style.display='block';
+document.getElementById('hasilRp').textContent='Rp '+Math.round(total).toLocaleString('id-ID');
+document.getElementById('hasilDetail').textContent='Rp '+gaji.toLocaleString('id-ID')+' x '+jamL+' jam / 173';
+}
 </script></body></html>
