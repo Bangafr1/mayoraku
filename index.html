@@ -19,11 +19,9 @@ body{display:flex;justify-content:center;background:#000}
   linear-gradient(160deg,#050505,#1a1405,#000);
   overflow:hidden;
 }
-/* ATAS - LOGO + JUDUL + JAM - DIKUNCI KECIL */
 .top{flex:0 0 auto;text-align:center}
-.logo-foto{width:68px;height:68px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37;box-shadow:0 0 18px #FFD700;background:#fff}
-h1{font-family:Georgia,serif;font-size:19px;line-height:1.1;margin:5px 0 2px;color:#E8D48A;text-shadow:0 0 12px #FFD700}
-.greet{font-size:13px;color:#F5E6A8}
+.logo-foto{width:66px;height:66px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37;box-shadow:0 0 18px #FFD700;background:#fff}
+h1{font-family:Georgia,serif;font-size:19px;line-height:1.1;margin:5px 0 0;color:#E8D48A;text-shadow:0 0 12px #FFD700}
 .clock-box{
   text-align:center;margin:6px 0 7px;padding:5px 8px;
   border:1.5px solid rgba(212,175,55,.7);border-radius:9px;
@@ -31,7 +29,6 @@ h1{font-family:Georgia,serif;font-size:19px;line-height:1.1;margin:5px 0 2px;col
 }
 #hariTanggal{font-size:11px;font-weight:700;color:#FFE9A8}
 #jamBesar{font-size:20px;font-weight:800;color:#FFD700;letter-spacing:2px;text-shadow:0 0 12px #FFD700;line-height:1.1}
-/* TENGAH - MENU - NGISI SISA LAYAR, NGGAK BISA MELAR */
 .grid{
   flex:1;min-height:0;
   display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);
@@ -49,6 +46,14 @@ h1{font-family:Georgia,serif;font-size:19px;line-height:1.1;margin:5px 0 2px;col
 .card::after{content:'✦';position:absolute;bottom:1px;right:5px;color:#FFD700;font-size:12px}
 .card svg{width:28px;height:28px;flex-shrink:0;filter:drop-shadow(0 0 5px #FFD700)}
 .card span{display:block;margin-top:3px;font-size:11px;font-weight:600;color:#F5E6A8;line-height:1.2}
+.wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:7px;padding:9px;border-radius:10px;
+  background:#0d0d0d;border:1.5px solid #D4AF37;
+  color:#F5E6A8;text-decoration:none;font-weight:700;font-size:13px;
+  box-shadow:0 0 12px rgba(255,215,0,.4);flex:0 0 auto;
+}
+.wa-btn svg{width:22px;height:22px;flex-shrink:0}
 .footer{text-align:center;margin-top:5px;font-size:10px;color:#C9B45A;flex:0 0 auto}
 </style>
 </head>
@@ -57,45 +62,11 @@ h1{font-family:Georgia,serif;font-size:19px;line-height:1.1;margin:5px 0 2px;col
   <div class="top">
     <img class="logo-foto" src="logo.jpg" alt="MAYORAKU">
     <h1>PORTAL KARYAWAN<br>MAYORA CIBITUNG</h1>
-    <p class="greet"><span id="salam">Selamat Sore</span>, Budi!</p>
     <div class="clock-box">
       <div id="hariTanggal">Senin, 7 Desember 2026</div>
-      <div id="jamBesar">17:34:00 WIB</div>
+      <div id="jamBesar">17:39:00 WIB</div>
     </div>
   </div>
 
   <div class="grid">
-    <div class="card" onclick="alert('Hotline Izin Tidak Masuk Kerja')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Hotline Izin Tidak<br>Masuk Kerja</span></div>
-    <div class="card" onclick="alert('Hibank')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M12 3L1 8l11 5 9-4V19H3v2h18v-2H19V8l-7-5zM5 11v5h2v-5H5zm4 0v5h2v-5H9zm4 0v5h2v-5h-2zm4 0v5h2v-5h-2z"/></svg><span>Hibank</span></div>
-    <div class="card" onclick="alert('Download Slip Gaji')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span>Download<br>Slip Gaji</span></div>
-    <div class="card" onclick="alert('Kalkulator Lembur')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 15H7v-2h5v2zm3-4H7v-2h8v2zm0-4H7V8h8v2zM7 6h8v2H7V6z"/></svg><span>Kalkulator Lembur</span></div>
-    <div class="card" onclick="alert('JAMSOSTEK')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg><span>JAMSOSTEK</span></div>
-    <div class="card" onclick="alert('Lapor SPT Tahunan Pribadi')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span>Lapor SPT Tahunan<br>Pribadi</span></div>
-    <div class="card" onclick="alert('BPJS')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg><span>BPJS</span></div>
-    <div class="card" onclick="alert('Video Tutorial Pengisian SPT')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M8 5v14l11-7L8 5zM21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span>Video Tutorial<br>Pengisian SPT</span></div>
-  </div>
-
-  <div class="footer">Created by : Bang Afri @2026</div>
-</div>
-<script>
-function updateJam(){
-  var now = new Date();
-  var hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
-  var bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()];
-  document.getElementById('hariTanggal').textContent = hari + ', ' + now.getDate() + ' ' + bulan + ' ' + now.getFullYear();
-  var j = String(now.getHours()).padStart(2,'0');
-  var m = String(now.getMinutes()).padStart(2,'0');
-  var d = String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('jamBesar').textContent = j + ':' + m + ':' + d + ' WIB';
-  var jam = now.getHours();
-  var salam = 'Selamat Pagi';
-  if(jam >= 11 && jam < 15) salam = 'Selamat Siang';
-  else if(jam >= 15 && jam < 18) salam = 'Selamat Sore';
-  else if(jam >= 18 || jam < 4) salam = 'Selamat Malam';
-  document.getElementById('salam').textContent = salam;
-}
-updateJam();
-setInterval(updateJam, 1000);
-</script>
-</body>
-</html>
+    <div class="card" onclick="alert('Hotline Izin Tidak Masuk Kerja')"><svg viewBox="0 0
