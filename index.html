@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MAYORAKU - Portal Karyawan Mayora Cibitung</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html,body{height:100%;overflow:hidden}
+body{
+  background:#000;color:#f5d67b;height:100dvh;
+  background-image:url('bg.jpg'),
+  radial-gradient(circle at 10% 10%, rgba(255,215,0,.8) 0 2px, transparent 3px),
+  radial-gradient(circle at 85% 20%, rgba(255,215,0,.7) 0 1.5px, transparent 2.5px),
+  radial-gradient(circle at 20% 85%, rgba(255,215,0,.8) 0 2px, transparent 3px),
+  linear-gradient(160deg,#000,#1a1405,#000);
+  background-size:cover, 90px 90px, 120px 120px, 100px 100px, cover;
+  background-position:center;background-attachment:fixed;
+}
+/* 1 LAYAR PENUH, NGGAK BISA SCROLL */
+.phone{max-width:420px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:8px 12px 6px;background:rgba(0,0,0,.15);overflow:hidden}
+.logo-wrap{text-align:center;position:relative;flex-shrink:0}
+.logo-wrap::after{content:'✦';position:absolute;right:115px;top:0;color:#FFD700;font-size:18px;text-shadow:0 0 12px #FFD700}
+.logo-foto{width:78px;height:78px;object-fit:cover;border-radius:50%;border:3px solid #E6C200;box-shadow:0 0 20px #FFD700;background:#fff}
+h1{text-align:center;font-family:Georgia,serif;font-size:19px;letter-spacing:.5px;line-height:1.1;margin:6px 0 3px;color:#F5D67B;text-shadow:0 0 12px #FFD700}
+.greet{text-align:center;color:#FFE9A8;font-size:13px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0}
+.card{
+  position:relative;overflow:hidden;cursor:pointer;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 4px;border-radius:12px;
+  background-image:url('bg.jpg'),linear-gradient(145deg,#0a0a0a,#1a1405,#000);
+  background-size:cover,cover;background-position:center;
+  border:2px solid #D4AF37;
+  box-shadow:0 0 0 1px #FFD700 inset, 0 0 14px rgba(255,215,0,.5), inset 0 0 10px rgba(255,215,0,.25);
+}
+.card:active{transform:scale(.97)}
+.card::before{content:'✦';position:absolute;top:1px
