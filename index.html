@@ -1,23 +1,72 @@
-‎<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>MAYORAKU</title><style>*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}body{background:#FFF6E5;font-family:Arial;height:100dvh;display:flex;flex-direction:column;overflow:hidden}.t{background:#FF4D00;padding:6px 10px;text-align:center;color:#fff;border-radius:0 0 14px 14px;flex-shrink:0}.t img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;animation:deny 1.6s ease-in-out infinite;will-change:transform}@keyframes deny{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}.t h1{font-size:19px;letter-spacing:4px;line-height:1}.t p{font-size:7px;font-weight:900}.w{max-width:430px;width:100%;margin:0 auto;padding:6px 9px 6px;flex:1;display:flex;flex-direction:column;min-height:0}.tgl{background:linear-gradient(135deg,#1A1A1A,#333);color:#fff;text-align:center;padding:5px;border-radius:9px;margin-bottom:5px;font-weight:900;font-size:10px;flex-shrink:0}.tgl span{color:#FFD700}.tgl .jam{font-size:16px;color:#FFD700;letter-spacing:2px;margin-top:1px;font-variant-numeric:tabular-nums}.m{background:#000;color:#FFD700;font-weight:900;font-size:9px;padding:5px;border-radius:8px;overflow:hidden;white-space:nowrap;margin-bottom:5px;flex-shrink:0}.m span{display:inline-block;animation:j 18s linear infinite;white-space:nowrap}@keyframes j{from{transform:translateX(100%)}to{transform:translateX(-100%)}}.a{background:linear-gradient(135deg,#0B3D2E,#0E5A41 45%,#0B3D2E);border:2px solid #FFD700;border-radius:14px;padding:8px 10px 6px;text-align:center;margin-bottom:6px;box-shadow:0 5px 14px rgba(11,61,46,.35),0 0 0 2px #FFF3C4,0 0 14px rgba(255,215,0,.3);position:relative;overflow:hidden;flex-shrink:0}.a:before{content:"";position:absolute;top:0;left:-80%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:kilau 3.2s ease-in-out infinite}@keyframes kilau{0%{left:-80%}60%,100%{left:130%}}.a:after{content:"☪";position:absolute;right:7px;top:2px;font-size:22px;opacity:.18;color:#FFD700}.a small{color:#0B3D2E;font-weight:900;font-size:9px;letter-spacing:1px;background:linear-gradient(90deg,#FFD700,#FFF176,#FFD700);padding:3px 12px;border-radius:20px;display:inline-block;position:relative;z-index:2}.a .ar{font-size:23px;margin:4px 0 1px;line-height:1.5;color:#fff;font-weight:700;text-shadow:0 0 12px rgba(255,215,0,.65);position:relative;z-index:2}.a .arti{font-size:10px;color:#FFF9C4;font-style:italic;line-height:1.3;position:relative;z-index:2}.a .s{color:#FFD700;font-size:8px;font-weight:900;margin-top:3px;letter-spacing:1px;position:relative;z-index:2}.a .hias{font-size:10px;letter-spacing:8px;color:#FFD700;margin-top:1px;position:relative;z-index:2}.g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:6px;flex:1;min-height:0}.b{color:#fff;text-decoration:none;border-radius:11px;padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;height:100%;cursor:pointer;overflow:hidden}.b .i{font-size:22px;display:block;line-height:1}.b b{font-size:10px;display:block;margin-top:2px;line-height:1.15}.b small{font-size:8px;display:block;line-height:1.15}.c1{background:#FF3D00}.c2{background:#1976D2}.c3{background:#FFC107;color:#5A2A00}.c4{background:#7B1FA2}.c5{background:#009688}.c6{background:#E91E63}.c7{background:#D32F2F}.c8{background:#FF6A00}.kalk{background:#fff;border:2px solid #FF6A00;border-radius:12px;padding:8px;margin-top:5px;display:none;flex-shrink:0}.kalk h3{font-size:12px;color:#FF4D00;text-align:center}.kalk label{font-size:9px;font-weight:900;display:block;margin-top:5px}.kalk input{width:100%;padding:7px;border:1px solid #ddd;border-radius:8px;margin-top:2px;font-size:12px}.kalk .hasil{background:#FFF3E0;border-radius:8px;padding:7px;text-align:center;margin-top:7px;font-size:12px;font-weight:900;color:#D32F2F}.kalk .hasil:empty{display:none}.foot{max-width:430px;width:100%;margin:0 auto;padding:0 9px 7px;flex-shrink:0}.foot p{text-align:center;font-size:8px;color:#888;margin-bottom:5px}.wa{background:#25D366;color:#fff;text-decoration:none;text-align:center;padding:9px;border-radius:11px;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;gap:6px}.pc{position:fixed;width:12px;height:12px;border-radius:3px;z-index:999;pointer-events:none;transition:all .3s ease-out}</style>
-‎<script>var AC=null;function dptSuara(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}document.addEventListener('touchstart',dptSuara,{passive:true});document.addEventListener('click',dptSuara);function tutupKalk(){var d=document.getElementById('kalk');if(d)d.style.display='none'}function pulih(){dptSuara();tutupKalk();var a=document.querySelectorAll('.b,.wa');for(var i=0;i<a.length;i++){a[i].style.opacity='1';a[i].style.visibility='visible'}var p=document.querySelectorAll('.pc');for(var j=0;j<p.length;j++){p[j].remove()}}window.addEventListener('pageshow',pulih);window.addEventListener('focus',pulih);document.addEventListener('visibilitychange',function(){if(!document.hidden)pulih()});function bunyiTOK(){try{var c=dptSuara();if(!c)return;var t=c.currentTime;var g=c.createGain();g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.15);g.connect(c.destination);var o1=c.createOscillator();o1.type='sine';o1.frequency.setValueAtTime(220,t);o1.frequency.exponentialRampToValueAtTime(60,t+0.12);o1.connect(g);o1.start(t);o1.stop(t+0.15);var o2=c.createOscillator();o2.type='square';o2.frequency.setValueAtTime(1200,t);o2.frequency.exponentialRampToValueAtTime(400,t+0.05);var g2=c.createGain();g2.gain.setValueAtTime(0.4,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.06);o2.connect(g2);g2.connect(c.destination);o2.start(t);o2.stop(t+0.06);if(navigator.vibrate)navigator.vibrate(15)}catch(e){}}function pecah(el){var r=el.getBoundingClientRect();var warna=['#FF0000','#FFD700','#FF6A00','#fff','#FF4081','#00BCD4'];for(var i=0;i<10;i++){var p=document.createElement('div');p.className='pc';p.style.background=warna[i%warna.length];p.style.left=(r.left+r.width/2-6)+'px';p.style.top=(r.top+r.height/2-6)+'px';document.body.appendChild(p);(function(pp){setTimeout(function(){var a=Math.random()*Math.PI*2;var d=40+Math.random()*60;pp.style.transform='translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-20)+'px) rotate('+(Math.random()*360)+'deg)';pp.style.opacity='0'},10)})(p)}}function k(e,el){if(e)e.preventDefault();bunyiTOK();tutupKalk();pecah(el);el.style.opacity='0';setTimeout(function(){window.location.href=el.href},220);return false}function kalk(e,el){if(e)e.preventDefault();bunyiTOK();pecah(el);var d=document.getElementById('kalk');d.style.display=d.style.display==='block'?'none':'block';if(d.style.display==='block'){hitung()}setTimeout(function(){el.style.opacity='1'},300);return false}function hitung(){var g=document.getElementById('gaji');var j=document.getElementById('jamLembur');var h=document.getElementById('hasil');if(!g||!j||!h)return;var gaji=parseFloat(g.value)||0;var jam=parseFloat(j.value)||0;if(gaji>0&&jam>0){var total=(gaji*jam)/173;h.innerHTML='( '+gaji.toLocaleString('id-ID')+' x '+jam+' ) / 173<br><span style="font-size:15px">Total Lembur : Rp '+Math.round(total).toLocaleString('id-ID')+'</span>'}else{h.innerHTML=''}}setInterval(hitung,400);</script></head><body>
-‎<div class="t"><img src="logo.png"><h1>MAYORAKU</h1><p>PORTAL KARYAWAN MAYORA CIBITUNG</p></div>
-‎<div class="w">
-‎<div class="tgl">📅 <span id="tgl">Sabtu, 5 Desember 2026</span><div class="jam" id="jamReal">--:--:--</div></div>
-‎<div class="m"><span id="jalan">🔥 MAYORA JUARA! 💪 TETAP SEMANGAT, TETAP PRODUKTIF!</span></div>
-‎<div class="a"><small>✨ ★ AYAT PILIHAN HARI INI ★ ✨</small><div class="ar" id="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="arti" id="arti">"Sesungguhnya bersama kesulitan ada kemudahan."</div><div class="s" id="src">— QS. Al-Insyirah : 6 —</div><div class="hias">✦ ✦ ✦</div></div>
-‎<div class="g">
-‎<a class="b c1" onclick="return k(event,this)" href="https://www.tinyurl.com/HotlineMayoraCBT"><span class="i">📞</span><b>Hotline Izin<br>Tidak Masuk Kerja</b><small>Izin / Sakit</small></a>
-‎<a class="b c2" onclick="return k(event,this)" href="https://play.google.com/store/apps/details?id=com.hibank.mobile"><span class="i">🏦</span><b>Hibank</b><small>Cek Gaji</small></a>
-‎<a class="b c3" onclick="return k(event,this)" href="intent://mail.google.com/mail/u/0/#search/slip%20gaji%20mayora#Intent;scheme=https;package=com.google.android.gm;end"><span class="i">💰</span><b>Download Slip Gaji</b><small>Buka Email</small></a>
-‎<a class="b c8" onclick="return kalk(event,this)"><span class="i">🧮</span><b>Kalkulator Lembur</b><small>Hitung Uang Lembur</small></a>
-‎<a class="b c4" onclick="return k(event,this)" href="https://coretaxdjp.pajak.go.id/identityproviderportal/Account/Login"><span class="i">🧾</span><b>Lapor SPT Tahunan</b><small>Orang bijak bayar pajak</small></a>
-‎<a class="b c5" onclick="return k(event,this)" href="https://play.google.com/store/apps/details?id=com.bpjstku"><span class="i">🛡️</span><b>JAMSOSTEK</b><small>Lihat Saldo JHT</small></a>
-‎<a class="b c6" onclick="return k(event,this)" href="https://play.google.com/store/apps/details?id=app.bpjs.mobile"><span class="i">🏥</span><b>BPJS Kesehatan</b><small>Cek Keanggotaan dan Ganti Faskes</small></a>
-‎<a class="b c7" onclick="return k(event,this)" href="https://youtu.be/Kht4xTw8f1s?si=srzCMNGAVTe1_Vvi"><span class="i">🎥</span><b>VIDEO TUTORIAL</b><small>Pengisian SPT Pribadi</small></a>
-‎</div>
-‎<div class="kalk" id="kalk"><h3>🧮 KALKULATOR LEMBUR</h3><label>Gaji Pokok (Rp)</label><input id="gaji" type="number" placeholder="Contoh: 5200000"><label>Total Jam Lembur</label><input id="jamLembur" type="number" placeholder="Contoh: 3"><div class="hasil" id="hasil"></div></div>
-‎</div>
-‎<div class="foot"><p>Created by Bang Afri @2026</p><a class="wa" onclick="return k(event,this)" href="https://wa.me/6285886601086?text=Assalamu%27alaikum..%20Bang%20Afri%20!">💬 HUBUNGI KAMI - BANG AFRI</a></div>
-‎<script>var DATA=[{jalan:'🔥 MINGGU TENANG, HATI SENANG! 💪 ISTIRAHAT CUKUP, BESOK GASPOL LAGI!',ar:'وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ',arti:'"Dan katakanlah: Bekerjalah kamu, maka Allah akan melihat pekerjaanmu."',src:'— QS. At-Taubah : 105 —'}, {jalan:'🔥 SENIN GASPOL! 💪 AWALI MINGGU DENGAN SEMANGAT DAN DOA!',ar:'إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ',arti:'"Sesungguhnya Allah menyukai orang-orang yang bertawakal."',src:'— QS. Ali Imran : 159 —'}, {jalan:'🔥 SELASA TETAP FOKUS! 💪 KERJA TUNTAS, HATI PUAS!',ar:'وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا',arti:'"Barangsiapa bertakwa kepada Allah, Dia akan beri jalan keluar."',src:'— QS. At-Talaq : 2 —'}, {jalan:'🔥 RABU JANGAN MENYERAH! 💪 CAPEK HARI INI JADI BERKAH BESOK!',ar:'إِنَّ مَعَ الْعُسْرِ يُسْرًا',arti:'"Sesungguhnya bersama kesulitan ada kemudahan."',src:'— QS. Al-Insyirah : 6 —'}]; function updateAyat(){var d=new Date();var day=d.getDay();var data=DATA[day]||DATA[0];document.getElementById('jalan').textContent=data.jalan;document.getElementById('ar').textContent=data.ar;document.getElementById('arti').textContent=data.arti;document.getElementById('src').textContent=data.src;var opt={weekday:'long',day:'numeric',month:'long',year:'numeric'};document.getElementById('tgl').textContent=new Date().toLocaleDateString('id-ID',opt);} function updateJam(){document.getElementById('jamReal').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false});} updateAyat();updateJam();setInterval(updateJam,1000);</script>
-‎</body></html>
-‎
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MAYORAKU - Portal Karyawan Mayora Cibitung</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html,body{height:100%;overflow:hidden;background:#000}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#000}
+/* TEMA MARMER HITAM EMAS */
+.phone{
+  width:100%;max-width:420px;height:100dvh;
+  display:flex;flex-direction:column;
+  padding:10px 18px 6px;
+  background:
+  radial-gradient(circle at 15% 10%, rgba(255,215,0,.35) 0%, transparent 25%),
+  radial-gradient(circle at 85% 20%, rgba(212,175,55,.30) 0%, transparent 28%),
+  radial-gradient(circle at 80% 85%, rgba(255,215,0,.28) 0%, transparent 30%),
+  radial-gradient(circle at 20% 90%, rgba(184,134,11,.35) 0%, transparent 25%),
+  radial-gradient(circle at 50% 50%, rgba(255,215,0,.10) 0%, transparent 40%),
+  repeating-linear-gradient(115deg, transparent 0 40px, rgba(212,175,55,.07) 40px 41px, transparent 41px 90px),
+  linear-gradient(160deg,#050505,#1a1405,#000,#0d0a00,#000);
+  border:3px solid #1a1a1a;border-radius:28px;overflow:hidden;
+}
+.logo-wrap{text-align:center;flex-shrink:0}
+.logo-foto{width:82px;height:82px;object-fit:cover;border-radius:50%;border:4px solid #D4AF37;box-shadow:0 0 22px #FFD700;background:#fff}
+h1{text-align:center;font-family:Georgia,serif;font-size:22px;line-height:1.15;letter-spacing:.5px;margin:8px 0 4px;color:#E8D48A;text-shadow:0 0 14px #FFD700}
+.greet{text-align:center;color:#F5E6A8;font-size:15px;line-height:1.3}
+/* JAM REALTIME - HARI + TANGGAL + JAM */
+.clock-box{
+  text-align:center;margin:6px 0 9px;flex-shrink:0;
+  padding:7px 10px;border:1.5px solid rgba(212,175,55,.7);border-radius:10px;
+  background:rgba(0,0,0,.45);box-shadow:0 0 14px rgba(255,215,0,.35), inset 0 0 10px rgba(255,215,0,.15);
+}
+#hariTanggal{font-size:12px;font-weight:700;color:#FFE9A8;letter-spacing:.5px}
+#jam{font-size:22px;font-weight:800;color:#FFD700;letter-spacing:2px;text-shadow:0 0 12px #FFD700;line-height:1.1}
+#detik{font-size:11px;color:#F5E6A8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+.card{
+  position:relative;overflow:hidden;cursor:pointer;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 5px;border-radius:12px;
+  background:
+  radial-gradient(circle at 20% 20%, rgba(255,215,0,.30) 0%, transparent 50%),
+  radial-gradient(circle at 80% 80%, rgba(212,175,55,.25) 0%, transparent 45%),
+  linear-gradient(145deg,#0a0a0a,#1a1405,#000);
+  border:2px solid #D4AF37;
+  box-shadow:inset 0 0 0 1px rgba(255,215,0,.6), inset 0 0 12px rgba(255,215,0,.25), 0 0 16px rgba(255,215,0,.45);
+}
+.card:active{transform:scale(.97)}
+.card::before{content:'✦';position:absolute;top:1px;left:6px;color:#FFD700;font-size:14px;text-shadow:0 0 10px #FFD700}
+.card::after{content:'✦';position:absolute;bottom:1px;right:6px;color:#FFD700;font-size:14px;text-shadow:0 0 10px #FFD700}
+.card svg{width:32px;height:32px;filter:drop-shadow(0 0 5px #FFD700)}
+.card span{display:block;margin-top:5px;font-size:12px;font-weight:600;color:#F5E6A8;line-height:1.25}
+.footer{text-align:center;margin-top:6px;font-size:10px;color:#C9B45A;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="logo-wrap"><img class="logo-foto" src="logo.jpg" alt="MAYORAKU"></div>
+  <h1>PORTAL KARYAWAN<br>MAYORA CIBITUNG</h1>
+  <p class="greet"><span id="salam">Selamat Pagi</span>, Budi!</p>
+
+  <!-- HARI & JAM REALTIME -->
+  <div class="clock-box">
+    <div id="hariTanggal">Senin, 7 Desember 2026</div>
+    <div><span id="jam">17:00</span> <span id="detik">:00 WIB</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="buka('Hotline Izin Tidak Masuk Kerja')"><svg viewBox="0 0 24 24" fill="#D4AF37"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6
